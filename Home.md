@@ -49,6 +49,14 @@ Se cambia al directorio donde se encuentra el fichero `sample.c`, se llamam al `
 
 Tabién comprobamos que en el mismo directorio aparece el ejecutable `sample`
 
-* ss
+* También se puede ejecutar mediante la opción **Run C/C++ file**
 
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-06-run-file-1.png)  
 
+Lo que ocurre con esta opción es que se compila con la opción `-g` y se ejecuta a través del gdb, aunque del tirón (sin breakpoints)
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-07-run-file-2.png)  
+
+En la otra consola se puede ver el comando usado para la compilación. Ahí es donde aparece el flag `g`
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-08-run-file-3.png)  
