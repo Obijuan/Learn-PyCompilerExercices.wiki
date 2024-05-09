@@ -25,9 +25,13 @@ sudo apt install bat
 Voy a ejecutar los programas directamente desde el vscode, en vez de usar directamente el terminal. 
 Este libro NO es de C, pero hay algunos mini-ejemplos en el capítulo 1. Así que voy a aprovechar para ponerlos en marcha desde el vscode:
 
+## Instalación de las extensiones para C/C++
+
 * Hay que instalar las extensiones de c/c++:
 
 ![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-01-c-extensions.png)  
+
+## Ejecución del ejemplo sample.c
 
 * Abrimos el fichero `sample.c`
 
@@ -60,6 +64,8 @@ Lo que ocurre con esta opción es que se compila con la opción `-g` y se ejecut
 En la otra consola se puede ver el comando usado para la compilación. Ahí es donde aparece el flag `g`
 
 ![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-08-run-file-3.png)  
+
+## Depuración de sample.c
 
 * Para Depurar ejecutamos la opción **Debug C/C++ file**:
 
