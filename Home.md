@@ -258,7 +258,7 @@ $
 
 Y este es el mensaje cuando se ejecuta `p0104.py`:
 
-```python
+```bash
 obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
 $ python3 p0104.py 
 Traceback (most recent call last):
