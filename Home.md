@@ -73,3 +73,16 @@ Primero establecemos el breakpoint, y luego pinchamos en la opción **Debug C/C+
 
 ![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-09-debug-file-1.png)  
 
+Se ejecuta el gdb, cambia la interfaz al modo de depuración, y se para en la línea del breakpoint
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-09-debug-file-2.png)  
+
+En la consola de depuracion se muestra la salida del gdb
+
+* Ahora le damos a la opción de **step**
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-09-debug-file-3.png)  
+
+En la consola de la derecha vemos el mensaje: "hello". 
+
+ 
