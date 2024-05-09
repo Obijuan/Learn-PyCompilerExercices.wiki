@@ -97,3 +97,22 @@ Al apretarlo se "compila" el programa de java y se ejecuta:
 
 También aparece el fichero `T.class` en el mismo directorio
  
+## Ejercicios
+
+### Ejercicio 1
+
+Si se escribe el comando "sample" en el directorio aparece el siguiente mensaje de error:
+
+```
+Command 'sample' not found
+```
+Esto se debe a que el sistema operativo intenta ejecutar los comandos ejecutables que se encuentra en el **PATH**. El directorio de trabajo NO SE ENCUENTRA EN EL PATH.
+
+Por ello es necesario ejecutarlo con el comando: `./sample`
+
+Sin embargo, al teclear `gcc` sí que se ejecuta correctamente el compilador, porque está en el path. Sin embargo, si escribimos `./gcc` se producirá un error porque se intenta ejecutar desde el directorio actual, que no tiene el gcc
+
+### Ejercicio 2
+
+
+
