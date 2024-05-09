@@ -47,7 +47,7 @@ Como están instaladas las extensiones, vemos que aparece un menú desplegable e
 
 Se cambia al directorio donde se encuentra el fichero `sample.c`, se llamam al `gcc` para compilar el fichero, y se ejecuta. Al hacerlo vemos el mensaje `hello`
 
-Tabién comprobamos que en el mismo directorio aparece el ejecuta `sample`
+Tabién comprobamos que en el mismo directorio aparece el ejecutable `sample`
 
 * ss
 
