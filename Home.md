@@ -114,5 +114,53 @@ Sin embargo, al teclear `gcc` sí que se ejecuta correctamente el compilador, po
 
 ### Ejercicio 2
 
+El programa en C es `ej2.c`:
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    for (size_t i = 0; i < 3; i++)
+      for (size_t j = 0; j < 0xFFFFFFF; j++) {
+      }
+    
+}
+```
+
+Lo ejecutamos en un terminal para ver cuánto tarda en ejecutarse:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
+$ time ./ej2 
+
+real	0m1,091s
+user	0m1,087s
+sys	0m0,004s
+```
+
+Efectivamente tarda **1 segundo** aproximadamente
+
+El programa equivalente en python es `ej2.py`:
+
+```python
+for i in range(3):
+    for j in range(0xFFFFFFF):
+        pass
+```
+
+Comprobamos su tiempo:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
+$ time python3 ej2.py 
+
+real    0m22,561s
+user    0m22,515s
+sys     0m0,000s
+```
+
+Tarda casi **23 segundos**!!!!!!
+La diferencia de rendimiento es increible...
 
 
