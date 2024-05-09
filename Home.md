@@ -33,3 +33,22 @@ Este libro NO es de C, pero hay algunos mini-ejemplos en el capítulo 1. Así qu
 
 ![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-02-sample-c-edit.png)    
 
+Como están instaladas las extensiones, vemos que aparece un menú desplegable en la parte superior izquierda, con el símbolo de "play":
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-03-sample-c-play.png) 
+
+* Desplegamos ese botón de "play" y pinchamos en  **Run Code**
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-04-run-code-1.png)  
+
+* Se nos abre una ventana que muestra la salida en la consola de depuración
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-05-run-code-2.png)  
+
+Se cambia al directorio donde se encuentra el fichero `sample.c`, se llamam al `gcc` para compilar el fichero, y se ejecuta. Al hacerlo vemos el mensaje `hello`
+
+Tabién comprobamos que en el mismo directorio aparece el ejecuta `sample`
+
+* ss
+
+
