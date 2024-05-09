@@ -60,3 +60,10 @@ Lo que ocurre con esta opción es que se compila con la opción `-g` y se ejecut
 En la otra consola se puede ver el comando usado para la compilación. Ahí es donde aparece el flag `g`
 
 ![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-08-run-file-3.png)  
+
+* Para Depurar ejecutamos la opción **Debug C/C++ file**:
+
+Primero establecemos el breakpoint, y luego pinchamos en la opción **Debug C/C++ file**
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-09-debug-file-1.png)  
+
