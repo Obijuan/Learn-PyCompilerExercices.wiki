@@ -163,4 +163,8 @@ sys     0m0,000s
 Tarda casi **23 segundos**!!!!!!
 La diferencia de rendimiento es increible...
 
+### Ejercicio 3
+
+
+
 
