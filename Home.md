@@ -85,4 +85,15 @@ En la consola de depuracion se muestra la salida del gdb
 
 En la consola de la derecha vemos el mensaje: "hello". 
 
+## Ejecutando un programa en JAVA
+
+No he tenido que intalar nada... posiblemente porque ya tenía instalada alguna extensión. Al abrir el ficehero `T.java` aparece también en la parte superior derecha el botón de "play" para ejecutar:
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-10-java-1.png)  
+
+Al apretarlo se "compila" el programa de java y se ejecuta:
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-11-java-2.png)  
+
+También aparece el fichero `T.class` en el mismo directorio
  
