@@ -272,4 +272,8 @@ El mensaje de python es más completo, y ofrece mayor información
 
 ### Ejercicio 5
 
+Los programas de Java se ejecutan en la máquina virtual de Java, que es un entorno aislado. Los programas no tienen acceso a la máquina real. Sin embargo, si se permite que se ejecuten programas compilados en C, se tiene acceso a la máquina completa. Es inseguro
+
+### Ejercicio 6
+
 
