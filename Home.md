@@ -22,4 +22,14 @@ sudo apt install bat
 
 # Capítulo 1: Basic Concepts
 
-  
+Voy a ejecutar los programas directamente desde el vscode, en vez de usar directamente el terminal. 
+Este libro NO es de C, pero hay algunos mini-ejemplos en el capítulo 1. Así que voy a aprovechar para ponerlos en marcha desde el vscode:
+
+* Hay que instalar las extensiones de c/c++:
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-01-c-extensions.png)  
+
+* Abrimos el fichero `sample.c`
+
+![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/wiki/ch01-02-sample-c-edit.png)    
+
