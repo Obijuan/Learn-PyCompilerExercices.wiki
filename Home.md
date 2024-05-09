@@ -244,5 +244,28 @@ NUMEROS:
 obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
 $ 
 ```
+### Ejercicio 4
 
+Este es el mensaje que sale cuando se ejecuta el programa `p0104`
+
+```bash
+obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
+$ ./p0104 
+Floating point exception (core dumped)
+obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
+$ 
+```
+
+Y este es el mensaje cuando se ejecuta `p0104.py`:
+
+```python
+obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
+$ python3 p0104.py 
+Traceback (most recent call last):
+  File "/home/obijuan/Develop/Learn-PyCompilerExercices/software-packages/CH01/p0104.py", line 4, in <module>
+    a = a/b
+ZeroDivisionError: division by zero
+obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
+$ 
+```
 
