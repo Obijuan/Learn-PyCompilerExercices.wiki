@@ -268,4 +268,8 @@ ZeroDivisionError: division by zero
 obijuan@Hoth:~/Develop/Learn-PyCompilerExercices/software-packages/CH01
 $ 
 ```
+El mensaje de python es más completo, y ofrece mayor información
+
+### Ejercicio 5
+
 
