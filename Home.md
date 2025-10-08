@@ -318,6 +318,96 @@ Los comentarios y las líneas en blanco no generan tokens. Es información que s
 
 ### Ejercicio 10
 
+Programa en python:
 
+```python
+# Python code
+x = 5
+while x > 0:
+    print('hello')
+    x = x - 1
+print('bye')
+```
 
+Listado de los tokens:
+
+1. x
+2. =
+3. 5
+4. NEWLINE
+
+5. while
+6. x
+7. >
+8. 0
+9. :
+    
+10. NEWLINE
+11. INDENT
+12. print
+13. (
+14. hello
+15. )
+16. NEWLINE
+17. x
+18. =
+19. x
+20. -
+21. 1
+22. NEWLINE
+23. DEDENT
+
+24. print
+25. (
+26. byte
+27. )
+28. NEWLINE
+29. EOF
+
+Programa en C
+
+```c
+// C code
+x = 5;
+while (x > 0) {
+  printf("hello");
+  x = x - 1;
+}
+printf("bye");
+```
+
+Listado de Tokens:
+
+1. x
+2. = 
+3. 5
+4. ;
+
+5. while
+6. (
+7. x 
+8. >
+9. 0
+10. )
+
+11. {
+12. printf
+13. (
+14. hello
+15. )
+16. ;
+17. x
+18. =
+19. x
+20. -
+21. 1
+22. ;
+23. }
+
+24. printf
+25. (
+26. bye
+27. )
+28. ;
+29. EOF
 
