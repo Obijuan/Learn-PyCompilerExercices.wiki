@@ -1428,4 +1428,11 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$
 ```
 
+Con esto ya podemos implementar cualquier gramática que tenga cualquier número finito de símbolos terminales, aunque no sean iguales:
 
+
+S → abcddaa
+
+Para implementarlo bastaría con llamar a `consume_str("abcdaa")` desde `S()`. Y ya. El resto del código sería igual
+
+* **Fichero**: 
