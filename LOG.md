@@ -2141,10 +2141,4 @@ Vamos a generar los primeros 3 números unarios usando estas reglas:
 
 * Generación del unario 1: S $\xRightarrow{\text{1}}$ o
 * Generación del unario 2: S $\xRightarrow{\text{2}}$ oS $\xRightarrow{\text{1}}$ oo 
-* Generación del unario 3: $S ⟹² oS ⟹² ooS ⟹ ooo¹ $
-* $A \xrightarrow{\text{2}} B$
-
-$A \xLeftrightarrow{\text{2}}$ B
-
-\Rightarrow
-
+* Generación del unario 3: S $\xRightarrow{\text{2}}$ oS $\xRightarrow{\text{2}}$ ooS $\xRightarrow{\text{1}}$ ooo  
