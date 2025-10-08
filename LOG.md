@@ -997,3 +997,159 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+## Gestión de errores
+
+En esta versión se mejoran los errores. Hasta ahora el único mensaje de error es el producido por `consume()` si no coincide el carácter esperado con el actual. Pero hay otro error que hay que comprobar siempre. Por definición el símbolo inicial (que es no terminal) S debe ser toda la entrada. Si se parsea la cadena y S tiene éxito, hay que verificar que tras S NO HAY MAS CARACTERES. De lo contrario el parseo NO es válido. Sí, se ha encontrado S, pero por definición tras S no puede haber nada. Si se necesita que haya algo al final, hay que incluirlo en la propia gramática, y por tanto S será otro nuevo símbolo no terminal que incluya lo nuevo
+
+Para gestionar ese error (que está siempre), se ha refactorizado el código. La función `parse_start()` es la que comienza el parse, sin gestionar errores. Simplemente llama a `advance()` para leer el primer token (y así la entrada queda inicializada) y luego procede a llamar a `S()` para parsear el símbolo inicial. Si hay algún error durante el parseo de S(), se genera una excepción. Si S() termina, es que el parseo es correcto. Por ello hay que comprobar que la entrada está vacia, y que NO hay caracteres basura. De lo contrario se emite la excdpción de error correspondinete
+
+La función `parse()` es la que gestiona los errores. Inicializa la entrada con la cadena a parsear y comienza el parseo llamando a `parse_start()`. Esta funcion genera los mensajes de arranque y fin del parseo, y muestra los mensajes de errores que se producen en otras funciones del parseo
+
+* **Fichero**: Ej011-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# -- Objeto global: Entrada. Inicialmente está
+# -- asociado a la cadena nula
+input = Input()
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo no terminal inicial
+# -- de la gramatica
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def S():
+
+    # -- Comprobar que se recibe un simbolo especifico
+    input.consume("o")
+
+
+# ────────────────────────────────────────────────────────
+# -- Comenzar el parseado
+# -- Se procede a parsear el simbolo inicial S de la gramática
+# -- No se gestionan aqui los errores
+# -- En caso de error genera la EXCEPCION RUNTIMEERROR
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def parse_start():
+    # -- Que comience la fiesta!
+
+    # -- Leer token actual
+    input.advance()
+
+    # -- Analisis del simbolo inicial de la gramatica!
+    S()
+
+    # -- Parseado termina bien, con exito
+    # -- PERO hay que asegurarse que tras S no quedan
+    # -- simbolos. Si hay simbolos, tecnicamente
+    # -- es un error de parseo, ya que S engloba TODO
+    # -- No puede haber nada tras S, por definicion
+    if input.token != '':
+        error = "⭕ ERROR: Token esperado: <empty>\n"\
+                "☑️  Completado, PERO hay caracteres basura\n"\
+               f"🗑️  Basura: {input._buffer[input.index:]}"
+        raise RuntimeError(error)
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion basica de parseo
+# -- Se inicia el parseo
+# -- Se imprimen mensajes de comienzo y fin
+# -- Se gestionan los errores
+# --
+# -- ENTRADA:
+# --   input_str: Cadena a parsear
+# ────────────────────────────────────────────────────────
+def parse(input_str: str):
+
+    # -- Inicializar la entrada con un nueva cadena
+    input.reset(input_str, debug=True)
+
+    # -- Quedarse solo con los 10 primeros simbolos de la
+    # -- cadena a parsea, para mostrarlos al comienzo
+    # -- del analisis
+    cad = input_str[0:10]
+
+    # --- UI: Mensaje de inicio
+    print(f"\n🟡 ANALISIS: {cad}")
+
+    # -- Que comience el parseo!
+    try:
+        # -- Parseo
+        parse_start()
+
+        # -- Mensaje final de exito
+        print("✅ Exito! 🎉🎉🎉")
+
+    # -- Ha ocurrido algun error durante el parseo
+    except RuntimeError as emsg:
+
+        # -- Mensaje final de error
+        print(emsg)
+        print("💔 Fail!")
+
+    print()
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+parse("")
+parse("o")
+parse("oo")
+parse("ao")
+
+print()
+```
+
+Esta es la nueva salida:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej011-unary.py
+
+🟡 ANALISIS: 
+Token: <empty>
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: o
+Token: o
+Token: <empty>
+✅ Exito! 🎉🎉🎉
+
+
+🟡 ANALISIS: oo
+Token: o
+Token: o
+⭕ ERROR: Token esperado: <empty>
+☑️  Completado, PERO hay caracteres basura
+🗑️  Basura: o
+💔 Fail!
+
+
+🟡 ANALISIS: ao
+Token: a
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+
