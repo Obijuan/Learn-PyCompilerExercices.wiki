@@ -2127,4 +2127,4 @@ El conjunto que se quiere reconocer es: L = {o, oo, ooo, oooo, ...}, que es el d
 
 Este conjunto se puede escribir de esta manera: L = { $o^i | i>0$  }
 
-También se puede poner como una expresión regular:  L = $o.o^*$
+También se puede poner como una expresión regular:  L = $oo^*$
