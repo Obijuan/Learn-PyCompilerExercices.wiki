@@ -1158,3 +1158,183 @@ S → o
 
 ## Numero unario de 2 marcas
 
+Ahora queremos parsea el número unario de dos marcas: `oo`. Esta es la gramática:
+
+S → oo
+
+Lo único que hay que cambiar es la función S, que ahora debe consumir dos caracteres `o`, llamando dos veces a la funcion `consume()`
+
+* **Fichero**: Ej012-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → oo
+# ── Representa a el numero unario de 2 marcas
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# -- Objeto global: Entrada. Inicialmente está
+# -- asociado a la cadena nula
+input = Input()
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo no terminal inicial
+# -- de la gramatica
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def S():
+
+    # -- Comprobar que se recibe la primera marca
+    input.consume("o")
+
+    # -- Comprobar que se la segunda marca
+    input.consume("o")
+
+
+# ────────────────────────────────────────────────────────
+# -- Comenzar el parseado
+# -- Se procede a parsear el simbolo inicial S de la gramática
+# -- No se gestionan aqui los errores
+# -- En caso de error genera la EXCEPCION RUNTIMEERROR
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def parse_start():
+    # -- Que comience la fiesta!
+
+    # -- Leer token actual
+    input.advance()
+
+    # -- Analisis del simbolo inicial de la gramatica!
+    S()
+
+    # -- Parseado termina bien, con exito
+    # -- PERO hay que asegurarse que tras S no quedan
+    # -- simbolos. Si hay simbolos, tecnicamente
+    # -- es un error de parseo, ya que S engloba TODO
+    # -- No puede haber nada tras S, por definicion
+    if input.token != '':
+        error = "⭕ ERROR: Token esperado: <empty>\n"\
+                "☑️  Completado, PERO hay caracteres basura\n"\
+               f"🗑️  Basura: {input._buffer[input.index:]}"
+        raise RuntimeError(error)
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion basica de parseo
+# -- Se inicia el parseo
+# -- Se imprimen mensajes de comienzo y fin
+# -- Se gestionan los errores
+# --
+# -- ENTRADA:
+# --   input_str: Cadena a parsear
+# ────────────────────────────────────────────────────────
+def parse(input_str: str):
+
+    # -- Inicializar la entrada con un nueva cadena
+    input.reset(input_str, debug=True)
+
+    # -- Quedarse solo con los 10 primeros simbolos de la
+    # -- cadena a parsea, para mostrarlos al comienzo
+    # -- del analisis
+    cad = input_str[0:10]
+
+    # --- UI: Mensaje de inicio
+    print(f"\n🟡 ANALISIS: {cad}")
+
+    # -- Que comience el parseo!
+    try:
+        # -- Parseo
+        parse_start()
+
+        # -- Mensaje final de exito
+        print("✅ Exito! 🎉🎉🎉")
+
+    # -- Ha ocurrido algun error durante el parseo
+    except RuntimeError as emsg:
+
+        # -- Mensaje final de error
+        print(emsg)
+        print("💔 Fail!")
+
+    print()
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+parse("")
+parse("o")
+parse("oo")
+parse("ooo")
+parse("ao")
+parse("oa")
+
+print()
+```
+
+Este es el resultado:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej012-unary.py
+
+🟡 ANALISIS: 
+Token: <empty>
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: o
+Token: o
+Token: <empty>
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: oo
+Token: o
+Token: o
+Token: <empty>
+✅ Exito! 🎉🎉🎉
+
+
+🟡 ANALISIS: ooo
+Token: o
+Token: o
+Token: o
+⭕ ERROR: Token esperado: <empty>
+☑️  Completado, PERO hay caracteres basura
+🗑️  Basura: o
+💔 Fail!
+
+
+🟡 ANALISIS: ao
+Token: a
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: oa
+Token: o
+Token: a
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+Funciona perfectamente. Sólo parsea correctamente en el caso de la cadena "oo". En el resto de casos da un error, como debe ser. ¡Sólo detecta el unario 2!!
+
+Vemos que para detectar números unarios aislados no hay problema. Sólo hay que añadir más funciones `consume()`. Con esto ya sabríamos cómo parsear números unarios de cualquier longitud
+
+
