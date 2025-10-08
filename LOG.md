@@ -2139,10 +2139,11 @@ La regla 2 dice que si S es un número unario, entonces oS es también un númer
 
 Vamos a generar los primeros 3 números unarios usando estas reglas:
 
-* Generación del unario 1 (o): $S ⟹¹ o $
-* Generación del unario 2 (oo): $S ⟹² oS ⟹¹ oo $
-* Generación del unario 3 (ooo): $S ⟹² oS ⟹² ooS ⟹ ooo¹ $
-
+* Generación del unario 1: $S\xrightarrow{\text{2}}o$ 
+* Generación del unario 1: $S ⟹¹ o $
+* Generación del unario 2: $S ⟹² oS ⟹¹ oo $
+* Generación del unario 3: $S ⟹² oS ⟹² ooS ⟹ ooo¹ $
+* $A \xrightarrow{\text{2}} B$
 
 
 
