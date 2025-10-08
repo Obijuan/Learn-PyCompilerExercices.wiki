@@ -1152,4 +1152,9 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+Con esto se completa el parseo de la gramática más sencilla posible: la del número unario de una marca
+
+S → o
+
+## Numero unario de 2 marcas
 
