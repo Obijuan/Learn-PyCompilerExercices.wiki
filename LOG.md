@@ -1730,5 +1730,5 @@ Esta grámatica la podemos transformar en otra. Vemos que ambas tienen un `o` en
 * A → o
 * A → λ
 
-Esta gramática nos dice explícitamente que todos los elementos de este lenguaje comienzan por 'o' y luego van seguidos del símbolo no terminal A, que puede bien ser 'o' o bien la cadena nula
+Esta gramática nos dice explícitamente que todos los elementos de este lenguaje comienzan por 'o' y luego van seguidos del símbolo no terminal A, que puede bien ser `o` o bien la cadena nula
 
