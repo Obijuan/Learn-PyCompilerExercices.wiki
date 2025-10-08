@@ -436,7 +436,68 @@ Ahora el programa principal está mucho más compacto, y se entiende de un solo 
 
 ## Impresión de símbolos
 
+Los símbolos se imprime tal cual estén en la cadena de entrada.... pero en el caso de la cadena vacía '', se imprime el mensaje `<empty>` para indicar al usuario que se ha llegado al final, y que el token actual está **vacío**
 
+Para ello definimos un numero método en la clase `Input` para devolver una cadena asociada al token actual:
 
+```python
+   # ─────────────────────────────────────────────────
+    # ── DEVOLVER la cadena asociada al token actual
+    # Si el token actual es la cadena nula, se imprime
+    # el mensaje <empty>
+    # De lo contrario se devuleve el propio simbolo
+    # ─────────────────────────────────────────────────
+    def str_token(self):
+        token = "<empty>" if self.token == '' else self.token
+        return token
+```
+
+En el programa principal hacemos un bucle para leer los 2 primeros caracteres de la entrada, pero definimos una entrada con un único carácter: "o"
+
+* **Fichero**: Ej006-unary.py
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# ──────────────
+# ── MAIN
+# ──────────────
+
+# -- Crear la entrada
+input = Input("o")
+
+# -- Leer los dos primeros simbolos
+for _ in range(2):
+
+    # -- Leer siguiente simbolo de la entrada
+    input.advance()
+
+    # -- Imprimirlo!
+    print(f"Token: {input.str_token()}")
+
+# -- Fin
+print("Analisis completado!")
+```
+Este es el resultado que obtenemos:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej006-unary.py
+Token: o
+Token: <empty>
+Analisis completado!
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+Como le hemos pasado la cadena "o" que sólo tiene 1 carácter, en la primera pasada escribe este carácter, y en la segunda obtiene un carácter vacío, por lo que se imprime la cadena "<empty>"
+
+## Probando con diferentes entradas
 
 
