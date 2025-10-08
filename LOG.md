@@ -1337,4 +1337,9 @@ Funciona perfectamente. Sólo parsea correctamente en el caso de la cadena "oo".
 
 Vemos que para detectar números unarios aislados no hay problema. Sólo hay que añadir más funciones `consume()`. Con esto ya sabríamos cómo parsear números unarios de cualquier longitud
 
+## Consumir una cadena
+
+Para los casos en los que hay muchos caracteres terminales, basta con llamar a `consume()` una vez por cada carácter. Para hacerlo más sencillo, voy a crear la función `consume_str()` que consume la cadena completa. Simplemente es un bucle que consume los caracteres de la cadena uno a uno, y así no hay que llamar tantas veces a `consume()`
+
+
 
