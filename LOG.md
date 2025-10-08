@@ -573,3 +573,6 @@ Token: o
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+Al analizar la cadena vacia "", sus dos primeros caracteres son los vacíos, por lo que se obtiene `<empty>` dos veces. Al analizar la cadena "o" se lee el carácter y el siguiente es `<empty>`. Y por último la tercera entrada es "oo" por lo que se imprimen los dos caracteres `o` y `o`
+
+
