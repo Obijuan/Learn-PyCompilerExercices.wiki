@@ -479,6 +479,20 @@ Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, a
 ## Operaciones con lenguajes y cadenas
 
 * **Concatenación de cadenas**: Consiste en yuxtaponer una cadena con la otra. La concatenación de aa y abb produce aaabb. La concatenación con la cadena nula devuelve la misma cadena: aa concatenado con λ produce aa:   aa.λ = aa
+* **Concatenación de lenguajes** (Concatenación de conjuntos de cadenas): La concatenación de lenguajes produce un nuevo lenguaje mediante la concatenación de los elementos del primer conjunto con los del segundo. Ejemplos:
+  * {a,bb}{caca, baca} = {acaca, abaca, bbcaca, bbbaca}
+  * {a}{b} = {ab}
+  * {a}{a, ab} = {aa, aab}
+
+* **Concatenacion de cadenas con conjuntos**:
+  * a{b, bb} = {ab, abb}
+
+* **Operador star** (*): Significa zero o más: 
+  * $b^*$ = {λ, b, bb, bbb, bbbb...}
+  * $b^*aa$ = {aa, baa, bbaa, bbbaa, ...}
+  * $a^*b^*$ = {λ, a, b, aab, aaabb, bbbbb, aaaaaa,  aaaabbbbbbbbbb, ...}
+
+
 
 
 
