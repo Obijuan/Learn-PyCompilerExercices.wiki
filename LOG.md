@@ -1911,4 +1911,22 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+## Unarios 1 y 2 opcionales
+
+El lenguaje a procesar ahora es L = {λ, o, oo}. Las cadenas válidas son la nula, el unario 1 y el unario 2. Es decir, es lo mismo que antes, pero ahora los numeros unarios 1 y 2 son opciones. No tiene porqué haber uno de ellos
+
+Esta es la gramática:
+
+* S → λ
+* S → o
+* S → oo
+
+La convertimos a esta otra:
+
+* S → λ
+* S → oA
+* A → o
+* A → λ
+
+
 
