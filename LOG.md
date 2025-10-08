@@ -852,4 +852,148 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+## Entrada global
+
+Vamos a refactorizar el código para que no sea necesario incluir el parámetro `input` en las funciones de parse. En este ejemplo sólo se tiene la función `S()`, pero luego habrá muchas más. Tantas como caracteres no terminales haya en la gramática. En el libro se usan variables globales precisamente para esto. PERO en nuestro código no hay que usar la palabra `global`. Se define al principio el objeto `input` y se utiliza desde las funciones del programa que lo necesiten, sin pasarse como parámetro
+
+Para ello se ha añadido el métido `reset()` a la clase `Input`, que inicializa todas las propiedades a sus valores iniciales o a los dados por el usuario. Esto permite llevar al buffer de entrada a su estado inicial, con nuevos símbolos a la espera
+
+```python
+# ─────────────────────────────────────────────────
+# ── CLASE INPUT
+# La usamos para gestionar todo lo relacionado con
+# la entrada de los simbolos
+# ─────────────────────────────────────────────────
+class Input:
+
+    # -------------------------------------------------
+    # -- Crear un buffer de entrada, inicializado con
+    # -- la cadena indicada
+    # -------------------------------------------------
+    def __init__(self, buffer='', debug=False):
+
+        # -- Inicializar las propiedades
+        self.reset(buffer, debug)
+
+    # ------------------------------------------------------------
+    # -- Inicializar las propiedades a sus valores iniciales
+    # -- o los datos por el usuario
+    # ------------------------------------------------------------
+    def reset(self, buffer='', debug=False):
+        # -- Inicializar todas las propiedades a sus valores iniciales
+        # -- o dados por el usuario
+
+        # -- Propiedad: Buffer de entrada
+        self._buffer = buffer
+
+        # -- Propiedad: Indice al buffer de entrada
+        self.index = -1
+
+        # -- Propiedad: Simbolo actual
+        self.token = ''
+
+        # -- Propiedad debug
+        self._debug = debug
+``` 
+
+Así queda el programa principal:
+
+* **Fichero**: Ej010-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# -- Objeto global: Entrada. Inicialmente está
+# -- asociado a la cadena nula
+input = Input()
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo auxiliar inicial
+# -- de la gramatica
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def S():
+
+    # -- Comprobar que se recibe un simbolo especifico
+    input.consume("o")
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion basica de parse
+# -- Se inicia el parse del simbolo auxiliar inicial de
+# -- la gramatica y se gestionan los errores
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def parse(input_str: str):
+
+    # -- Inicializar la entrada con un nuevo valor
+    input.reset(input_str, debug=True)
+
+    print("\n🟢 ANALISIS:")
+
+    # -- Leer token actual
+    input.advance()
+
+    # -- Analisis del simbolo inicial de la gramatica!
+    try:
+        S()
+
+    except RuntimeError as emsg:
+        # -- Ha ocurrido algun error
+        print(emsg)
+
+    print()
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+parse("")
+parse("o")
+parse("oo")
+parse("ao")
+
+print()
+```
+
+El resultado sigue siendo el mismo:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej010-unary.py
+
+🟢 ANALISIS:
+Token: <empty>
+  ❌ERROR: Token esperado: o
+
+
+🟢 ANALISIS:
+Token: o
+Token: <empty>
+
+
+🟢 ANALISIS:
+Token: o
+Token: o
+
+
+🟢 ANALISIS:
+Token: a
+  ❌ERROR: Token esperado: o
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
 
