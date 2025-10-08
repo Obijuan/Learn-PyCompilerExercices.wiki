@@ -1614,8 +1614,121 @@ obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$
 
 ## Lenguaje con el unario 1 optativo
 
+El lenguaje que queremos reconocer ahora es este: L={λ, o}. Es decir, que se trata del 1 unario opcional: puede estar. Pero también puede NO estar. Ambas posibilidades son válidas
+
+La gramática se expresa ahora así:
+
+* S → o
+* S → λ
+
+Ahora hay dos alternativas para producir S. Bien puede producir el 1 unario (o) o bien puede producir la cadena nula. Cuando se empieza a analizar S, el token es el primer carácter, que puede ser 'o' o el nulo. Por ello, para implementar la función `S()` tenemos que determinar cuál de las dos cadenas se ha producido. Lo hacemo comprobando el token actual con un if:
+
+* **Fichero**: Ej015-unary
+
+```python
+[...]
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo no terminal inicial
+# -- de la gramatica
+# ────────────────────────────────────────────────────────
+def S():
+
+    # -- Ahora S puede generar dos cadenas, bien `o` o bien la nula
+    # -- Por tanto hay que decidir cual es la cadena producida
+    # -- segun el valor del token actual
+    # -- CASO 1:
+    if input.token == 'o':
+        # -- Consumir este token
+        input.consume('o')
+
+    # -- Caso 2: token nulo
+    elif input.token == '':
+        pass  # -- no se hace nada
+
+    # -- Resto de casos: Error
+    else:
+        raise RuntimeError("⭕ ERROR: Token esperados: o | <empty>")
+[...]
+```
+
+En el programa principal comprobamos las siguientes cadenas:
+
+```python
+[...]
+# ──────────────
+# ── MAIN
+# ──────────────
+parse("")
+parse("o")
+parse("oo")
+parse("oa")
+parse("ao")
+
+print()
+
+```
+
+La primera que comprobamos es la cadena nula. En todos los ejemplos anteriores daba error, porque tenía que haber al menos una marca unaria. Sin embargo en este ejemplo sí está permitida
+
+Este es el resultado de las pruebas:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej015-unary.py
+
+🟡 ANALISIS: 
+Token: <empty>
+✅ Exito! 🎉🎉🎉
 
 
+🟡 ANALISIS: o
+Token: o
+Token: <empty>
+✅ Exito! 🎉🎉🎉
 
 
+🟡 ANALISIS: oo
+Token: o
+Token: o
+⭕ ERROR: Token esperado: <empty>
+☑️  Completado, PERO hay caracteres basura
+🗑️  Basura: o
+💔 Fail!
+
+
+🟡 ANALISIS: oa
+Token: o
+Token: a
+⭕ ERROR: Token esperado: <empty>
+☑️  Completado, PERO hay caracteres basura
+🗑️  Basura: a
+💔 Fail!
+
+
+🟡 ANALISIS: ao
+Token: a
+⭕ ERROR: Token esperados: o | <empty>
+💔 Fail!
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+Efectivamente, las dos primeras cadenas se parsean exitosamente: "" y "o". Las otras dan error, porque no pertenecen al lenguaje especificado. O bien deben ser nulas o bien tener sólo una marca unaria
+
+## Lenguaje con los unarios 1 y 2
+
+En este ejemplo reconocemos como válidas las cadenas que pertenecen a este lenguaje L={o, oo}. Es decir, que la cadena comprobar tiene que ser o bien un 1 unario (o) o bien un 2 unario (oo). No se permite la cadena vacía
+
+La gramática de este lenguaje la podemos definir así:
+
+* S → o
+* S → oo
+
+Esta grámatica la podemos transformar en otro. Vemos que ambas tienen un 'o' en la izquierda, por lo que los elementos de este lenguaje SIEMPRE comienzan por 'o'. Podemos sacar una especie de "factor común" y crear esta otra gramática:
+
+* S → oA
+* A → o
+* A → λ
+
+Esta gramática nos dice explícitamente que todos los elementos de este lenguaje comienzan por 'o' y luego van seguidos del símbolo no terminal A, que puede bien ser 'o' o bien la cadena nula
 
