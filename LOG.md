@@ -1724,7 +1724,7 @@ La gramática de este lenguaje la podemos definir así:
 * S → o
 * S → oo
 
-Esta grámatica la podemos transformar en otro. Vemos que ambas tienen un 'o' en la izquierda, por lo que los elementos de este lenguaje SIEMPRE comienzan por 'o'. Podemos sacar una especie de "factor común" y crear esta otra gramática:
+Esta grámatica la podemos transformar en otra. Vemos que ambas tienen un `o` en la izquierda, por lo que los elementos de este lenguaje SIEMPRE comienzan por 'o'. Podemos sacar una especie de "factor común" y crear esta otra gramática:
 
 * S → oA
 * A → o
