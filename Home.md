@@ -299,9 +299,25 @@ El intérprete puro parsea y ejecuta
 * Ventajas
   * Es más rápido. Una vez que ya está compilado a código intermedio, la ejecución de los programas es más rápida
   * El código "compilado" ocupa menos espacio
+  * El bytecode se puede optimizar más
+  * Permiten crear lenguajes más complejos
 
 * Desventajas
-  * Es necesario compilar
+  * Es necesario compilar. El proceso es más complejo que con un intérprete puro
   * Es más complicado de programar
+  * La depuración es más complicada, porque lo que se ejecuta es el bytecode. PUede haber errores en el bytecode que no se mapeen correctamente sobre el código fuente
+  * El arranque es más lento, porque tiene que compilar primero y arrancar la máquina virtual
+
+### Ejercicio 8
+
+El tokenizador debe llevar la cuenta de la línea del código fuente donde se encuentra el token. De esta manera, si se detecta un error sintáctico, se puede determinar en qué linea del código fuente se ha producido
+
+### Ejercicio 9
+
+Los comentarios y las líneas en blanco no generan tokens. Es información que se utiliza para los humanos, y la descarta el tokenizador. No aportan información sobre la sintáxis del lenguaje a parsear
+
+### Ejercicio 10
+
+
 
 
