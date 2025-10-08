@@ -463,4 +463,16 @@ En este capítulo utilizaremos sólo **alfabetos muy reducidos**, como este: {a,
 
 * **Cadena**: Dado un alfabeto, definimos cadenas como una **secuencia finita de caracteres** de ese alfabeto. Así por ejemplo, si el alfabeto es {a,b}, estos son algunas cadenas: aa, aaa, bab, abbaab...  En los lenguajes de programa, como python, las cadenas se representan como caracteres dentro de las comillas: "aa", "aaa", "aba"... La **cadena nula** también es una cadena, que se define como "" (no hay ningún carácter entre las comillas). Cuando se trabaja con lenguajes de forma teórica se omiten las comillas. Así, para el alfabeto de prueba que tenemos, aa y baba son cadenas. La cadena nula se representa con la letra λ (λ="")
 
+* **Lenguaje**: Un lenguaje sobre un alfabeto es cualquier conjunto de cadenas sobre ese alfabeto. Así, por ejemplo, estos conjuntos son lenguajes sobre el alfabeto {a,b}: {a,b}, {a, aa}, {b}, {a}, {}, {λ}, {baba, aba, bbaa, aaaaaaaaaaaaa}... ¡Hay infinitos lenguajes sobre ese alfabeto!!
+
+Usamos la notación de exponente para expresar **repetición**. Así, la cadena a² representa aa. Estos son algunos ejemplos más:
+
+* ab³ = abbb
+* (ab)³ = ababab
+
+Cualquier cadena con **exponente 0** es igual a la cadena nula: (ab)⁰=λ
+
+Para construir lenguajes podemos utilizar la **Notación de construcción de conjuntos** que se usa en matemáticas. Por ejemplo el conjunto de todos los **número unarios** definidos sobre el alfabeto {a} lo podemos escribir así: L = { $a^i | i ≥ 1 $ } = {a, aa, aaa, aaaa, aaaaa...}
+
+
 
