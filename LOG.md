@@ -730,4 +730,126 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+## Consumo de un simbolo (II)
+
+Vamos a mejorar el programa anterior. La función `consume()` nos la llevamos a la clase `Input`. Y además en vez de imprimir el mensaje de error lo que generamos es una **EXCEPCION** que indique error. Se genera la cadena con el mensaje de error, pero no se imprime
+
+```python
+    # ────────────────────────────────────────────────────────
+    # -- CONSUMIR un simbolo de la entrada
+    # -- Se espera que en la entrada haya un simbolo determinado
+    # -- Si lo hay se consume: es decir, se da por valido y se
+    # -- lee el siguiente
+    # -- Si NO lo hay, se genera una EXCEPCION de error
+    # --
+    # -- ENTRADA:
+    # --   expected: Simbolo a consumir
+    # ────────────────────────────────────────────────────────
+    def consume(self, expected: str):
+        if self.token == expected:
+            self.advance()
+        else:
+            raise RuntimeError(f'  ❌ERROR: Token esperado: {expected}')
+
+```
+
+En el programa principal el parseo se refactoriza en las funciones `S()` y `parse()`. La función `S()` se encarga de parsear el símbolo auxiliar de la gramática. Es decir, es la función que realiza el parseo completo. Si hubiese algún error, se genera un excepción. Pero esta función no gestiona los errores
+
+La función `parse()` es el comienzo del parseo. Se inicializa la entrada con la cadena a parsear, y se imprimen los mensajes de error si se reciben excepciones
+
+* **Fichero**: Ej009-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo auxiliar inicial
+# -- de la gramatica
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def S(input: Input):
+
+    # -- Comprobar que se recibe un simbolo especifico
+    input.consume("o")
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion basica de parse
+# -- Se inicia el parse del simbolo auxiliar inicial de
+# -- la gramatica y se gestionan los errores
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def parse(input_str: str):
+
+    # -- Crear buffer de entrada
+    input = Input(input_str, debug=True)
+
+    print("\n🟢 ANALISIS:")
+
+    # -- Leer token actual
+    input.advance()
+
+    # -- Analisis del simbolo inicial de la gramatica!
+    try:
+        S(input)
+
+    except RuntimeError as emsg:
+        # -- Ha ocurrido algun error
+        print(emsg)
+
+    print()
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+parse("")
+parse("o")
+parse("oo")
+parse("ao")
+
+print()
+```
+
+El resultado es el mismo que el programa de antes, pero ahora el main es más sencillo: Realiza el parseo de las 4 cadenas pasadas
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej009-unary.py
+
+🟢 ANALISIS:
+Token: <empty>
+  ❌ERROR: Token esperado: o
+
+
+🟢 ANALISIS:
+Token: o
+Token: <empty>
+
+
+🟢 ANALISIS:
+Token: o
+Token: o
+
+
+🟢 ANALISIS:
+Token: a
+  ❌ERROR: Token esperado: o
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
 
