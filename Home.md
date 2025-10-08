@@ -276,4 +276,18 @@ Los programas de Java se ejecutan en la máquina virtual de Java, que es un ento
 
 ### Ejercicio 6
 
+El fichero que se genera por defecto al compilar es `a.out` 
 
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ ls
+ej2.c   ej3.py     p0104.c   sample.c   T.java
+ej2.py  p0103.txt  p0104.py  sample.py
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ gcc sample.c
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ ls
+a.out  ej2.py  p0103.txt  p0104.py  sample.py
+ej2.c  ej3.py  p0104.c    sample.c  T.java
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ ./a.out 
+hello
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$
+```
+### Ejercicio 7
