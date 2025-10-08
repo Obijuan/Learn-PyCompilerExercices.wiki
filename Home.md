@@ -413,4 +413,12 @@ Listado de Tokens:
 
 ### Ejercicio 11
 
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ python3 sample.py > ch1p11.txt
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ cat ch1p11.txt 
+hello
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$ 
+```
+
+La salida del programa sample.py, que es "hello", se reenvía al fichero `ch1p11.txt` en vez de sacarse por la pantalla
 
