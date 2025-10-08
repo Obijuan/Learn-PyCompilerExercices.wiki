@@ -138,3 +138,67 @@ obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$
 
 ¡Claro! Nuestro buffer de entrada sólo tiene un único carácter. Si usamos otro buffer, como por ejemplo MSG2 sí funciona. Pero queremos que con este primer mensaje nos funcione. Antes de acceder a la lectura del símbolo hay que chequear si se ha alcanzado el final, para que no se produzca la excepción `IndexError`. Así es como se hace en el libro. Yo simplemente voy a gestionar esa excepción. Si ocurre simplemente leemos la cadena vacía
 
+* **Fichero**: Ej002-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# ───── Constantes para indicar el lenguaje de entrada
+MSG0 = ""
+MSG1 = "o"
+MSG2 = "oo"
+
+# ────────── Variables globales
+# ── Buffer de entrada
+input_buffer = MSG1
+
+# -- Token actual
+token = ''
+
+# -- Indice para acceder al buffer
+# -- Por defecto apunta al final del buffer
+tokenindex = -1
+
+# ──────────────
+# ── MAIN
+# ──────────────
+
+# -- Apuntar al primer caracter
+tokenindex = tokenindex + 1
+
+# -- Leer el primer caracter
+token = input_buffer[tokenindex]
+
+# -- Imprimir el primer token
+print(f"Token: {token}")
+
+# -- Apuntar al siguiente carácter
+tokenindex = tokenindex + 1
+
+# -- Leerlo!
+try:
+    token = input_buffer[tokenindex]
+except IndexError:
+    # -- Hemos llegado al final
+    # -- Deolver la cadena vacia
+    token = ''
+
+# -- Imprimirlo!
+print(f"Token: {token}")
+```
+
+Ahora ya no peta:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej002-unary.py
+Token: o
+Token: 
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+
