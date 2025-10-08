@@ -2128,3 +2128,22 @@ El conjunto que se quiere reconocer es: L = {o, oo, ooo, oooo, ...}, que es el d
 Este conjunto se puede escribir de esta manera: L = { $o^i | i>0$  }
 
 También se puede poner como una expresión regular:  L = $oo^* = o^+$  
+
+La gramática la definimos así:
+
+1. S → o
+2. S → oS
+
+La regla 1 dice que "o es un número unario"
+La regla 2 dice que si S es un número unario, entonces oS es también un número unario. Este número se ha formado añadiendo una marca o delante del número unario
+
+Vamos a generar los primeros 3 números unarios usando estas reglas:
+
+* Generación del unario 1 (o): $S ⟹ o (R1) $
+* Generación del unario 2 (oo): $S ⟹ oS (R2) ⟹ oo (R1) $
+* Generación del unario 3 (ooo): $S ⟹ oS (R2) ⟹ ooS (R2) ⟹ ooo (R1) $
+
+
+
+
+
