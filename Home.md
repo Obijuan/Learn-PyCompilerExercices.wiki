@@ -453,4 +453,8 @@ Si. El fuente python se traduce a bytecode (fichero .pyc). Este fichero se puede
 
 # Capítulo 2: Defining Languages with Regular Expressions
 
+En este capítulo estudiamos mecanismos para la definición de lenguajes, que se pueden implementar fácilmente en los procesadores de lenguajes
+
+## Conceptos básicos de lenguajes
+
 
