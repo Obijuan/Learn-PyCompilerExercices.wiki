@@ -584,3 +584,121 @@ PERO si el carácter actual NO es el esperado, entonces hay un error sintáctico
 En este nuevo programa se define la función `consume()` que hace justamente eso. De momento NO se mete dentro de la clase Input, aunque se hará en los siguientes apartados
 
 También se ha aprovechado para tener añadir un **modo debug** a la clase `Input`. Cada vez que se llama a `advance()` se imprime el carácter actual (solo si estamos en el modo debug)
+
+Esta es la nueva función **advance()** (que es compatible con las anteriores):
+
+```python
+    # ─────────────────────────────────────────────────
+    # ── AVANZAR
+    # ── Leer el siguiente simbolo de la entrada
+    #  Se incrementa el indice al buffer y se
+    # lee el simbolo actual
+    # ─────────────────────────────────────────────────
+    def advance(self):
+
+        # -- Apuntar al siguiente caracter
+        self.index += 1
+
+        # -- Leer simbolo actual
+        try:
+            self.token = self._buffer[self.index]
+
+        except IndexError:
+            # -- Hemos llegado al final
+            # -- Devolver la cadena vacia
+            self.token = ''
+
+        # -- En modo debug se imprime el token actual
+        if self._debug:
+            print(f"Token: {self.str_token()}")
+```
+
+El modo debug se establece en el constructor, que por defecto está a False, para ser compatible con los ejemplos anteriores:
+
+```python
+   # -------------------------------------------------
+    # -- Crear un buffer de entrada, inicializado con
+    # -- la cadena indicada
+    # -------------------------------------------------
+    def __init__(self, buffer='', debug=False):
+
+        # -- Propiedad: Buffer de entrada
+        self._buffer = buffer
+
+        # -- Propiedad: Indice al buffer de entrada
+        self.index = -1
+
+        # -- Propiedad: Simbolo actual
+        self.token = ''
+
+        # -- Propiedad debug
+        self._debug = debug
+```
+
+En este ejemplo se parsean las cadenas "", "o", "oo" y "a". Sólo las dos de enmedio son válidas, porque lo que se chequea es que el primer símbolo sea siempre "o". Si es otro diferente se produce un error:
+
+* **Fichero**: Ej008-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+
+# ────────────────────────────────────────────────────────
+# -- CONSUMIR un simbolo de la entrada
+# -- Se espera que en la entrada haya un simbolo determinado
+# -- Si lo hay se consume: es decir, se da por valido y se
+# -- lee el siguiente
+# -- Si NO lo hay, se imprime un mensaje de error
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# --   expected: Simbolo a consumir
+# ────────────────────────────────────────────────────────
+def consume(input: Input, expected: str):
+    if input.token == expected:
+        input.advance()
+    else:
+        print(f'  ❌ERROR: Token esperado: {expected}')
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo basico
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def parse(input: Input):
+    print("\n🟢 ANALISIS:")
+
+    # -- Leer token actual
+    input.advance()
+
+    # -- Comprobar que se recibe un simbolo especifico
+    consume(input, "o")
+    print()
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+# -- Crear las entradas a probar
+input0 = Input("", debug=True)
+input1 = Input("o", debug=True)
+input2 = Input("oo", debug=True)
+input3 = Input("ao", debug=True)
+
+parse(input0)
+parse(input1)
+parse(input2)
+parse(input3)
+
+print()
+```
+
