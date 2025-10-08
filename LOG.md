@@ -5,10 +5,10 @@ En este log voy a describir experimentos míos
 
 # 2005-Oct-08
 
-Voy a comenzar por el parseo y análisis del lenguaje más simple posible: números en unario. El alfabeto, Σ, sólo contiene un único símbolo: la marca, que lo representaremos por `o`: $Σ=\{o\}$
+Voy a comenzar por el parseo y análisis del lenguaje más simple posible: números en unario. El alfabeto, Σ, sólo contiene un único símbolo: la marca, que lo representaremos por `o`. Este es el alfabeto: Σ={ o }
 
-$$A = \{1, 2, 3\}$$
+El lenguaje generado por ese alfabeto contiene todos los números unarios, de cualquier longitud:
 
-$$A = \{1, 2, 3\}$$
+L(Σ)={λ, o, oo, ooo, oooo, ooooo, ...}
 
 
