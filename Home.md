@@ -461,6 +461,6 @@ En este capítulo estudiamos mecanismos para la definición de lenguajes, que se
 
 En este capítulo utilizaremos sólo **alfabetos muy reducidos**, como este: {a, b}, para que sea todo más sencillo
 
-* **Cadena**: Dado un alfabeto, definimos cadenas como una **secuencia finita de caracteres** de ese alfabeto. Así por ejemplo, si el alfabeto es {a,b}, estos son algunas cadenas: aa, aaa, bab, abbaab...  En los lenguajes de programa, como python, las cadenas se representan como caracteres dentro de las comillas: "aa", "aaa", "aba"... La cadena nula también es una cadena, que se define como "" (no hay ningún carácter entre las comillas). Cuando se trabaja con lenguajes de forma teórica se omiten las comillas. Así, para el alfabeto de prueba que tenemos, aa y baba son cadenas. La cadena nula se representa con la letra λ (λ="")
+* **Cadena**: Dado un alfabeto, definimos cadenas como una **secuencia finita de caracteres** de ese alfabeto. Así por ejemplo, si el alfabeto es {a,b}, estos son algunas cadenas: aa, aaa, bab, abbaab...  En los lenguajes de programa, como python, las cadenas se representan como caracteres dentro de las comillas: "aa", "aaa", "aba"... La **cadena nula** también es una cadena, que se define como "" (no hay ningún carácter entre las comillas). Cuando se trabaja con lenguajes de forma teórica se omiten las comillas. Así, para el alfabeto de prueba que tenemos, aa y baba son cadenas. La cadena nula se representa con la letra λ (λ="")
 
 
