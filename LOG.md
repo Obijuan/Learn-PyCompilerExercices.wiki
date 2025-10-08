@@ -2347,3 +2347,10 @@ Token: a
 
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
+
+# TODO 🚧
+
+* Parseador de unarios, incluyendo la cadena nula
+* Pasar a un alfabeto binario:  Σ = {0, 1}, y empezar a reconocer números de distintas longitudes
+* Unario con paréntesis: L = {o, (o), ((o)), (((o)))...}
+* Suma de binarios: L = {0+0, 0+1, 1+0, 1+1}
