@@ -301,6 +301,7 @@ El intérprete puro parsea y ejecuta
   * El código "compilado" ocupa menos espacio
   * El bytecode se puede optimizar más
   * Permiten crear lenguajes más complejos
+  * Se pueden ejecutar los programas sin necesidad de tener las fuentes. Basta con tener el bytecode
 
 * Desventajas
   * Es necesario compilar. El proceso es más complejo que con un intérprete puro
@@ -444,3 +445,8 @@ Es debido a que el carácter de línea nueva se usa para determinar el final de 
 
 ### Ejercicio 16
 
+Se necesita un diccionario donde anotar las variables, y una pila para calcular las expresiones matemáticas
+
+### Ejercicio 17
+
+Si. El fuente python se traduce a bytecode (fichero .pyc). Este fichero se puede entregar en lugar de las fuentes
