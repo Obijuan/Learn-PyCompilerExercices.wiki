@@ -1868,4 +1868,47 @@ parse("ao")
 print()
 ```
 
+Este es el resultado. Ahora la cadena nula "" produce un error. Sólo se detectan correctamente "o" y "oo". El resto fallan, como debe ser
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej016-unary.py
+
+🟡 ANALISIS: 
+Token: <empty>
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: o
+Token: o
+Token: <empty>
+✅ Exito! 🎉🎉🎉
+
+
+🟡 ANALISIS: oo
+Token: o
+Token: o
+Token: <empty>
+✅ Exito! 🎉🎉🎉
+
+
+🟡 ANALISIS: ooo
+Token: o
+Token: o
+Token: o
+⭕ ERROR: Token esperado: <empty>
+☑️  Completado, PERO hay caracteres basura
+🗑️  Basura: o
+💔 Fail!
+
+
+🟡 ANALISIS: ao
+Token: a
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
 
