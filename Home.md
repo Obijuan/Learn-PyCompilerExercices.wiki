@@ -457,4 +457,8 @@ En este capítulo estudiamos mecanismos para la definición de lenguajes, que se
 
 ## Conceptos básicos de lenguajes
 
+* **Alfabeto**: Es un **conjunto finito de símbolos** con los que se construyen **cadenas** en un **lenguaje**. El alfabeto del lenguaje python incluye todas las letras, dígitos y símbolos especiales que se pueden meter desde el teclado, y que son necesarios para escribir un programa en este lenguaje
+
+En este capítulo utilizaremos sólo **alfabetos muy reducidos**, como este: {a, b}, para que sea todo más sencillo
+
 
