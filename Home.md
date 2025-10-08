@@ -291,3 +291,17 @@ hello
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$
 ```
 ### Ejercicio 7
+
+Ventajas y desventajas de un intérprete híbrido frente a uno puro.
+El intérprete híbrido "compila" a un lenguaje intermedio, que luego se ejecuta la máquina virtual
+El intérprete puro parsea y ejecuta
+
+* Ventajas
+  * Es más rápido. Una vez que ya está compilado a código intermedio, la ejecución de los programas es más rápida
+  * El código "compilado" ocupa menos espacio
+
+* Desventajas
+  * Es necesario compilar
+  * Es más complicado de programar
+
+
