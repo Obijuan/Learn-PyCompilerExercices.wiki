@@ -275,3 +275,168 @@ Token:
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+## Mejorando la lectura de simbolos de entrada
+
+El programa funciona... PERO utiliza variables globales. Si bien para estos ejemplos sencillos está bien, es mejor agruparlas dentro de una clase para mejorar su reutilización y simplificar el código
+
+Vamos a agrupar todo lo relacionado con la entrada en la clase `Input`. Dentro de ella definimos las propiedades index, _buffer y token. De esas tres, `_buffer` es **privada** y por eso se le coloca el símbolo underscore como prefijo. `index` también podría ser privada, pero de momento se deja así
+
+La función `advance()` la convertimos ahora en un método
+
+* **Fichero**: Ej004-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# ─────────────────────────────────────────────────
+# ── CLASE INPUT
+# La usamos para gestionar todo lo relacionado con
+# la entrada de los simbolos
+# ─────────────────────────────────────────────────
+class Input:
+
+    # -------------------------------------------------
+    # -- Crear un buffer de entrada, inicializado con
+    # -- la cadena indicada
+    # -------------------------------------------------
+    def __init__(self, buffer=''):
+
+        # -- Propiedad: Buffer de entrada
+        self._buffer = buffer
+
+        # -- Propiedad: Indice al buffer de entrada
+        self.index = -1
+
+        # -- Propiedad: Simbolo actual
+        self.token = ''
+
+    # ─────────────────────────────────────────────────
+    # ── AVANZAR
+    # ── Leer el siguiente simbolo de la entrada
+    #  Se incrementa el indice al buffer y se
+    # lee el simbolo actual
+    # ─────────────────────────────────────────────────
+    def advance(self):
+
+        # -- Apuntar al siguiente caracter
+        self.index += 1
+
+        # -- Leer simbolo actual
+        try:
+            self.token = self._buffer[self.index]
+        except IndexError:
+            # -- Hemos llegado al final
+            # -- Deolver la cadena vacia
+            self.token = ''
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+
+# -- Crear la entrada
+input = Input("o")
+
+# -- Leer primer simbolo de la entrada
+input.advance()
+print(f"Token: {input.token}")
+
+# -- Leer el segundo simbolo
+input.advance()
+print(f"Token: {input.token}")
+```
+
+La entrada la definimos en el propio programa principal, indicando todos los símbolos que hay. Y sabemos que inicialmente no hay ningún símbolo inicial leido hasta que no se llame a advance(). Creamos una entrada asociada a la cadena "o", que contiene sólo un único símbolo (el número 1 en unario)
+
+Leemos el primer carácter, y luego el segundo. Como NO hay segundo, se imprime el token vacío...
+
+Este es el resultado:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej004-unary.py
+Token: o
+Token: 
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+Este programa es mucho más compacto que el anterior, y debido a ello podemos llevarnos la clase `Input` a un módulo separado
+
+## Módulo LOG
+
+Las clases y funciones de ayuda que ya sean funcionales nos las llevamos al módulo auxiliar log.py. Si en algún momento del futuro rompemos la compatibilidad, por ejemplo cambiando el nombre de los métodos, entonces lo nuevo lo metemos en el módulo log1.py. Así los ejemplos anteriores seguirán funcionando
+
+Este es el módulo log.py actual:
+
+* **Fichero**: log.py
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# ──────────────
+# ── MAIN
+# ──────────────
+
+# -- Crear la entrada
+input = Input("o")
+
+# -- Leer primer simbolo de la entrada
+input.advance()
+print(f"Token: {input.token}")
+
+# -- Leer el segundo simbolo
+input.advance()
+print(f"Token: {input.token}")
+```
+
+Y este es el ejemplo que imprime lee los dos primeros caracteres de la entrada, y los imprime:
+
+* **Fichero**: Ej005-unary
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  S → o
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# ──────────────
+# ── MAIN
+# ──────────────
+
+# -- Crear la entrada
+input = Input("o")
+
+# -- Leer primer simbolo de la entrada
+input.advance()
+print(f"Token: {input.token}")
+
+# -- Leer el segundo simbolo
+input.advance()
+print(f"Token: {input.token}")
+```
+
+Ahora el programa principal está mucho más compacto, y se entiende de un solo golpe de vista. ¡Listos para seguir avanzando!
+
+## Impresión de símbolos
+
+
+
+
+
