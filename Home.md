@@ -478,5 +478,7 @@ Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, a
 
 ## Operaciones con lenguajes y cadenas
 
+* **Concatenación de cadenas**: Consiste en yuxtaponer una cadena con la otra. La concatenación de aa y abb produce aaabb. La concatenación con la cadena nula devuelve la misma cadena: aa concatenado con λ produce aa:   aa.λ = aa
+
 
 
