@@ -422,3 +422,25 @@ obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH01$
 
 La salida del programa sample.py, que es "hello", se reenvía al fichero `ch1p11.txt` en vez de sacarse por la pantalla
 
+### Ejercicio 12
+
+Un editor de texto almacena en el fichero caracteres. Es decir, bytes que están codificados en ASCII. Sin embargo en un procesador de texto lo que se guarda está directamente en binario, y no son caracteres ASCII visibles
+
+### Ejercicio 13
+
+Los ficheros ejecutables están en binario. Un editor de texto interpreta esos bytes según el código ASCII. Muchos de esos bytes son NO visibles, por eso se meustran como "basura"
+
+### Ejercicio 14
+
+El equivalente en python2 es:
+
+```python
+print "hola",
+```
+
+### Ejercicio 15
+
+Es debido a que el carácter de línea nueva se usa para determinar el final de cada sentencia. Con ello se logra legibilidad del código. No como en C, que se pueden meter todos los \n que se quieran
+
+### Ejercicio 16
+
