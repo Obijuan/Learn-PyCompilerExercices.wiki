@@ -2119,4 +2119,12 @@ Token: a
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
 ```
 
+## Parseador de números unarios
 
+Vamos a parsear ahora números unarios, de cualquier longitud. Es obligatorio que haya al menos un número unario... si se recibe la cadena nula entonces falla
+
+El conjunto que se quiere reconocer es: L = {o, oo, ooo, oooo, ...}, que es el de TODOS los números unarios, salvo el nulo: λ
+
+Este conjunto se puede escribir de esta manera: L = { $o^i | i>0$  }
+
+También se puede poner como una expresión regular:  L = $o.o^*$
