@@ -2141,7 +2141,7 @@ Vamos a generar los primeros 3 números unarios usando estas reglas:
 
 * Generación del unario 1 (o): $S ⟹¹ o $
 * Generación del unario 2 (oo): $S ⟹² oS ⟹¹ oo $
-* Generación del unario 3 (ooo): $S ⟹² oS ⟹ ooS² ⟹ ooo¹ $
+* Generación del unario 3 (ooo): $S ⟹² oS ⟹² ooS ⟹ ooo¹ $
 
 
 
