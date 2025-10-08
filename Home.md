@@ -490,7 +490,7 @@ Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, a
 * **Operador star** (*): Significa zero o más: 
   * $b^*$ = {λ, b, bb, bbb, bbbb...}
   * $b^*aa$ = {aa, baa, bbaa, bbbaa, ...}
-  * $a^*b^*$ = {λ, a, b, aab, aaabb, bbbbb, aaaaaa,  aaaabbbbbbbbbb, ...}
+  * $a^* b^*$ = {λ, a, b, aab, aaabb, bbbbb, aaaaaa,  aaaabbbbbbbbbb, ...}
 
 
 
