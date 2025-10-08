@@ -474,5 +474,9 @@ Cualquier cadena con **exponente 0** es igual a la cadena nula: (ab)⁰=λ
 
 Para construir lenguajes podemos utilizar la **Notación de construcción de conjuntos** que se usa en matemáticas. Por ejemplo el conjunto de todos los **número unarios** definidos sobre el alfabeto {a} lo podemos escribir así: L = { $a^i | i ≥ 1 $ } = {a, aa, aaa, aaaa, aaaaa...}
 
+Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, aabb, aaabbb, aaaabbbb,....}. Tiene la particularidad de que tiene el mismo número de as que bs. Las a's están primero y las bs después. Este lenguaje representa cadenas que son simétricas. Por ejemplo para que haya el mismo número de paréntesis de apertura ( que de cierre. Si en vez de {a,b} usamos el alfabeto {(,)}, tendriamos cadenas como estas: (), (()), ((())), (((())))....
+
+## Operaciones con lenguajes y cadenas
+
 
 
