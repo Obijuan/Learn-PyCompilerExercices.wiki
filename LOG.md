@@ -575,4 +575,12 @@ obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$
 
 Al analizar la cadena vacia "", sus dos primeros caracteres son los vacíos, por lo que se obtiene `<empty>` dos veces. Al analizar la cadena "o" se lee el carácter y el siguiente es `<empty>`. Y por último la tercera entrada es "oo" por lo que se imprimen los dos caracteres `o` y `o`
 
+## Consumo de un símbolo
 
+La operación de **Consumo** de un símbolo espera recibir por su entrada el carácter indicado. Es decir, que el carácter actual sea el indicado. Si lo es, se da por válida esa entrada y por tanto se lee el siguiente carácter. Dar por "valida" significa que no se ha cometido ningún error sintático, y que los símbolos introducidos hasta el momento cumplen con las reglas de la gramática
+
+PERO si el carácter actual NO es el esperado, entonces hay un error sintáctico, y se imprime un mensaje de error
+
+En este nuevo programa se define la función `consume()` que hace justamente eso. De momento NO se mete dentro de la clase Input, aunque se hará en los siguientes apartados
+
+También se ha aprovechado para tener añadir un **modo debug** a la clase `Input`. Cada vez que se llama a `advance()` se imprime el carácter actual (solo si estamos en el modo debug)
