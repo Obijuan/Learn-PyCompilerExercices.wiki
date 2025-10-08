@@ -1341,5 +1341,91 @@ Vemos que para detectar números unarios aislados no hay problema. Sólo hay que
 
 Para los casos en los que hay muchos caracteres terminales, basta con llamar a `consume()` una vez por cada carácter. Para hacerlo más sencillo, voy a crear la función `consume_str()` que consume la cadena completa. Simplemente es un bucle que consume los caracteres de la cadena uno a uno, y así no hay que llamar tantas veces a `consume()`
 
+Esta es la nueva función añadida a la clase `Input`:
+
+```python
+    # ────────────────────────────────────────────────────────
+    # -- Consumir una cadena de caracteres
+    # -- Se llama a CONSUMIR tantas veces como caracteres hay
+    # -- en la cadena
+    # ────────────────────────────────────────────────────────
+    def consume_str(self, expected_str: str):
+
+        # -- Recorrer la cadena completa
+        # -- consumiendo los caracteres uno a uno
+        for expected in expected_str:
+            self.consume(expected)
+```
+
+Del resto del programa para detectar "oo" (unario de 2 marcas) sólo hay que cambiar la función `S()`:
+
+* **Fichero**: Ej013-unary
+
+```python
+[...]
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo no terminal inicial
+# -- de la gramatica
+# --
+# -- ENTRADA:
+# --   input: Buffer de entrada a analizar(clase Input)
+# ────────────────────────────────────────────────────────
+def S():
+
+    # -- Comprobar que se reciben los terminales de las marcas
+    input.consume_str("oo")
+
+[...]
+```
+El resultado es el mismo que antes:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej013-unary.py
+
+🟡 ANALISIS: 
+Token: <empty>
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: o
+Token: o
+Token: <empty>
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: oo
+Token: o
+Token: o
+Token: <empty>
+✅ Exito! 🎉🎉🎉
+
+
+🟡 ANALISIS: ooo
+Token: o
+Token: o
+Token: o
+⭕ ERROR: Token esperado: <empty>
+☑️  Completado, PERO hay caracteres basura
+🗑️  Basura: o
+💔 Fail!
+
+
+🟡 ANALISIS: ao
+Token: a
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+🟡 ANALISIS: oa
+Token: o
+Token: a
+⭕ERROR: Token esperado: o
+💔 Fail!
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$
+```
 
 
