@@ -702,3 +702,32 @@ parse(input3)
 print()
 ```
 
+Este es el resultado:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ /usr/bin/python /home/obijuan/Develop/Learn-PyCompilerExercices/wiki/LOG/Examples/Ej008-unary.py
+
+🟢 ANALISIS:
+Token: <empty>
+  ❌ERROR: Token esperado: o
+
+
+🟢 ANALISIS:
+Token: o
+Token: <empty>
+
+
+🟢 ANALISIS:
+Token: o
+Token: o
+
+
+🟢 ANALISIS:
+Token: a
+  ❌ERROR: Token esperado: o
+
+
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+
