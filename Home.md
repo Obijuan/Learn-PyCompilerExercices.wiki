@@ -754,4 +754,8 @@ Este es un ejemplo de derivación de la cadena aabb:
 
 S $\xRightarrow{\text{1}}$ aSb $\xRightarrow{\text{1}}$ aaSbb $\xRightarrow{\text{2}}$ aabb  
 
+Aplicando n vecdes la regla 1 y luego la regla 2 obtenemos la cadena $ a^n b^n $
+
+### Ejemplo 2
+
 
