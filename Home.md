@@ -512,7 +512,63 @@ Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, a
 
 ## Expresiones Regulares
 
+Son expresiones en las que sólo podemos utilizar los siguientes elementos:
+* El conjunto vacío: ∅
+* La cadena nula: λ
+* Cualquier símbolo de nuestro alfabeto
+* Las operaciones * (star), + y | (union)
+* Paréntesis (Para mostrar el ámbito de una expresión)
 
+Ejemplos de expresión regular: a*|(ab)* --> Representa el lenguaje que es la unión de a* con (ab)*
 
+TODA EXPRESION REGULAR DEFINE UN LENGUAJE
+
+| Expresion regular  | Lenguaje que define |
+|--------------------|---------------------|
+|   ∅                |  {}                 |
+|   λ                |  {λ}                |
+|   a                |  {a}                |
+|   b                |  {b}                |
+|   ab               |  {ab}               |
+|   a*               |  {λ, a, aa, aaa,...}|
+|   b*               |  {λ, b, bb, bbb,...}|
+|   a*b*             |  {λ, a, b, aa, ab, bb,...}|
+|   a*|b*            |  {λ, a, b, aa, bb, aaa, bbb...}|
+
+Los lenguajes que se pueden representar mediante expresiones regulares se llaman **LENGUAJES REGULARES**
+
+Existen lenguajes que NO se pueden representar con expresiones regulares. Uno de ellos es este: { $a^i b^i$ | i≥0 } = {λ, ab, aabb, aaabbb, ...}. Cada cadena de este lenguaje tiene el **mismo número** de as que bs. Esto NO se puede capturar con expresiones regulares. Sí se puede expresar que las cadenas con as estén por delante de las cadenas con bs... pero NO el número. Para que tengan el mismo número necesitamos **poder contar** y las expresiones regulares no tienen potencia para ello...
+
+Expresiones que tengan en alguna parte el mismo número de as que bs se usa por ejemplo en las expresiones matemáticas que usan paréntesis. Siempre tiene que haber el mismo número de paréntesis de apertura que de cierre
+
+Las expresiones regulares, por tanto, no permiten definir un lenguaje de programación. PERO sí que permiten definir fácilmente los **tokens** 
+
+Ejemplo: el nombre de una variable es una cadena que comienza con una letra seguida por cero o más letras o dígitos. Queda definida por la siguiente expresión regular: letter(letter|digit)*
+
+Los operadores [] y + NO forman parte de la definición formal de expresión regular. PERO como se pueden convertir a los otros operadores, también se suelen incluir:
+
+* a[b] es equivalente a a|ab
+* [b] =  λ | b
+* a+ = aa*
+
+Las expresiones que usan [] y + se llaman **expresiones regulares extendidas**. PERO en realidad son expresiones regulares igual que las normales, pero usando una notación más cómoda
+
+## Ejercicios
+
+### Ejercicio 1
+
+Definir el lenguage a*b* usando la notación  de construcción de conjuntos
+
+Echamos primero un vistazo a la pinta que tiene el lenguaje generado:
+
+a*b* = {λ, a, b, aa, bb, ab, aaa, aab, abb, bbb,...}
+
+La restricción es que la a siempre va delante de la b, aunque puede no haber ni a ni b. Usando notación de conjunto esto lo podemos expresar así:
+
+a*b* = { $a^i b^j$ | i≥0 ,j≥0 }
+
+Cualquier elemento de a*b* lo podemos poner como una concatenacion de potencias
+
+Ej. abb = a¹b², bbb=a⁰b³, aabbb=a²b³...
 
 
