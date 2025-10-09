@@ -718,5 +718,7 @@ El proceso del reemplazado comienza con un símbolo no terminal que se denomina 
 3. A → λ
 4. B → bb
 
+Partiendo de S y utilizando las reglas de producción 1, 2, 3 y 4 obtenemos la cadena abb
+
 
 
