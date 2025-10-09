@@ -658,3 +658,14 @@ Por tanto [a]b+ =(λ|a)bb*
 
 ### Ejercicio 8 
 
+Definir un entero sin signo usando una expresión regular
+
+(0|1|2|3|4|5|6|7|8|9)+
+
+Esta expresión permite números con 0s a la izquierda como 0001
+
+### Ejercicio 9
+
+Escribir una expresión regular que permita definir comentarios multilinea de C:  /*...*/. Asume que el alfabeto es {/,*,a,b}
+
+
