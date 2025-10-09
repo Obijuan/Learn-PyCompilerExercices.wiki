@@ -631,4 +631,14 @@ Efectivamente esto también describe todas las cadenas con almenos una b, y es m
 
 ### Ejercicio 5
 
+Escribir una expresión regular que defina el mismo lenguaje que ~(a*). Asumimos que el alfabeto es {a}
+
+~(a*) = {a}* - a* = a* - a* =  ∅
+
+Se trata del conjunto vacío, porque describe a los números unarios sobre a que NO son números unarios sobre a
+
+### Ejercicio 6 
+
+Escribe una expresión regular que define el lenguaje sobre {a,b} que consiste en todas las cadenas que tiene exactamente una b
+
 
