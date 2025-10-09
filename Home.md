@@ -733,3 +733,25 @@ Definimos el **Lenguaje generado por una gramática** como el conjunto de todas 
 
 ## Ejemplos de gramáticas libres de contexto
 
+### Ejemplo 1
+
+En el ejemplo anterior hemos visto cómo una gramática ha generado un lenguaje que podemos representar mediante una expresión regular. En general, con las gramáticas podemos representar TODOS los lenguajes generados mediante expresiones regulares.
+
+PERO las gramáticas son MAS PODEROSAS. Nos permiten definir lenguajes que NO se pueden representar mediante expresiones regulares
+
+Un ejemplo de este lenguajes es { $ a^i b^i $ | i≥0 }, que NO puede representar mediante expresiones regulares. Los lenguajes regulares no pueden "contar", y por tanto no hay forma de indicar que queremos que haya el mismo número de caracteres a que de caracteres b
+
+Sin embargo SÍ que lo podemos definir con una gramática libre de contexto:
+
+1. S → aSb
+2. S → λ
+
+Vemos que el símbolo inicial S tiene 2 reglas. Se puede sustituir por dos cadenas. Si aplicamos la regla 2, obtenemos la cadena vacía. Esto significa que λ pertenece al lenguaje generado por esta gramática
+
+Cada vez que se aplica la regla 1, se coloca una a y una b, de manera que siempre hay el mismo número de as que de bs
+
+Este es un ejemplo de derivación de la cadena aabb:
+
+S $\xRightarrow{\text{1}}$ aSb $\xRightarrow{\text{1}}$ aaSbb $\xRightarrow{\text{2}}$ aabb  
+
+
