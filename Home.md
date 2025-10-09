@@ -668,4 +668,5 @@ Esta expresión permite números con 0s a la izquierda como 0001
 
 Escribir una expresión regular que permita definir comentarios multilinea de C:  /*...*/. Asume que el alfabeto es {/,*,a,b}
 
+Expresión: /* (a|b)* */
 
