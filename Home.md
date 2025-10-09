@@ -587,3 +587,18 @@ Por tanto, el conjunto de los numeros unarios con a y b NO es igual al lenguaje 
 
 ### Ejercicio 3
 
+Escribir una expresión regular para definir el conjunto a*b* ∩ b*c*
+
+Vamos a generar los diferentes conjuntos:
+
+a*b* = {concatenacion de números unarios} = {λ, a, b, aa, ab, bb, aaa, aab, abb, bbb, ...}
+b*c* = {concatenacion de números unarios} = {λ, b, c, bb, bc, cc, bbb, bbc, bcc, ccc, ...}
+
+Ahora realizamos la intersección de ambos conjuntos, y vemos que sólo el unario basado en la marca b es común a ambos
+
+a*b* ∩ b*c* = {λ, b, bb, bbb, bbbb, ...} = b*
+
+Por tanto, el conjunto dado se puede expresar mediante la expresión regular b*
+
+### Ejercicio 4
+
