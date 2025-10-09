@@ -604,4 +604,31 @@ Por tanto, el conjunto dado se puede expresar mediante la expresión regular b*
 
 Escribir una expresión regular que defina el mismo lenguaje que ~(a*). Asumimos que el alfabeto es {a, b}
 
+Este ejercicio es difícil. El conjunto a calcular es:  ~(a*) = {a,b}* - a*. Es el lenguaje universal al que le hemos quitado todos los números unarios sobre a. Esta es la pinta que tiene el conjunto: ~(a*) = {b, ab, ba, bb, aab, aba, abb, baa, bab, bbb, aaab, aaba, aabb, abab, abbb...}
+
+Lo que caracteriza a este conjunto es que todos sus elementos tienen siempre una b, que puede estar en cualquier posición. La cadena nula NO forma parte de este conjunto
+
+La forma más intuitiva que se me ocurre de definir este conjunto es pensar en una cadena genérica que tiene una b en alguna posición:
+
+* ---------------b-------------
+Lo que está delante de b puede ser cualquier cadena y lo que está por detrás de b lo mismo: cualquier cadena. El concepto cualquier cadena lo representamos como el lenguaje universal
+
+El lenguaje universal se puede expresar mediante expresiones regulares como: (a|b)*  así que el conjunto se podría definir de esta manera:
+
+* ~(a*) = (a|b)*b(a|b)*
+
+Esta solución es correcta, sin embargo, puede ser que exista otra expresión más reducida que exprese lo mismo, como la solución que se propone en el libro:
+
+* ~(a*) = a*b(a|b)*
+
+Aquí la idea es la posición de la primera b en la cadena, empezando por la izquierda:
+
+* b----------   b en el extremo izquierdo
+* ab---------   b en la siguiente posicion
+* aab--------   b en la siguiente....
+
+Efectivamente esto también describe todas las cadenas con almenos una b, y es más simplificada que la que he generado yo
+
+### Ejercicio 5
+
 
