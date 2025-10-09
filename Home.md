@@ -571,4 +571,19 @@ Cualquier elemento de a*b* lo podemos poner como una concatenacion de potencias
 
 Ej. abb = a¹b², bbb=a⁰b³, aabbb=a²b³...
 
+### Ejercicio 2
+
+Comprobar si  a*|b* = (a|b)*
+
+Vamos a generar los conjuntos y compararlos
+
+a* = {λ, a, aa, aaa, aaaa, ...} Es el conjunto de números unarios sobre el alfabeto a
+b* = {λ, b, bb, bbb, bbbb, ...} Conjunto de números unarios sobre el alfabeto b
+a*|b* = {λ, a, b, aa, bb, aaa, bbb, aaaa, bbbb, ...} Es la unión de ambos conjutos. Números unarios usando como marcas a y b
+a|b = {a, b}
+(a|b)* = {a, b}* = Es el lenguaje universal sobre {a, b}
+
+Por tanto, el conjunto de los numeros unarios con a y b NO es igual al lenguaje universal. Por ejemplo, la cadena ab ∈ (a|b)*, sin embargo ab ∉ a*|b*. Por tanto, los conjuntos NO son iguales
+
+### Ejercicio 3
 
