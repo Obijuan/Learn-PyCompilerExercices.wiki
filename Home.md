@@ -726,6 +726,7 @@ Decimos que abb **deriva** de S, o también que S **genera** abb
 
 En estos ejemplos se derivan las cadenas bb y aabb
 
-S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{3}}$ B $\xRightarrow{\text{4}}$ bb
-S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{2}}$ aAB $\xRightarrow{\text{2}}$ aaAB $\xRightarrow{\text{3}}$ aaB $\xRightarrow{\text{4}}$ aabb
+S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{3}}$ B $\xRightarrow{\text{4}}$ bb  
+S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{2}}$ aAB $\xRightarrow{\text{2}}$ aaAB $\xRightarrow{\text{3}}$ aaB $\xRightarrow{\text{4}}$ aabb  
+
 
