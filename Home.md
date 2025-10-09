@@ -730,3 +730,6 @@ S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{3}}$ B $\xRightarrow{\text{4}}
 S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{2}}$ aAB $\xRightarrow{\text{2}}$ aaAB $\xRightarrow{\text{3}}$ aaB $\xRightarrow{\text{4}}$ aabb  
 
 Definimos el **Lenguaje generado por una gramática** como el conjunto de todas las cadenas terminales que se pueden derivar a partir de las reglas de la gramática. Así, el lenguaje definido por la gramática anterior es a*bb
+
+## Ejemplos de gramáticas libres de contexto
+
