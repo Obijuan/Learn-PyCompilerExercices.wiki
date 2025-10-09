@@ -602,3 +602,6 @@ Por tanto, el conjunto dado se puede expresar mediante la expresión regular b*
 
 ### Ejercicio 4
 
+Escribir una expresión regular que defina el mismo lenguaje que ~(a*). Asumimos que el alfabeto es {a, b}
+
+
