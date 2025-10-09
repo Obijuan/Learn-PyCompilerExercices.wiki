@@ -773,7 +773,7 @@ S $\xRightarrow{\text{1}}$ aS $\xRightarrow{\text{1}}$ aaS $\xRightarrow{\text{2
 
 La cadena terminal se genera de izquierda a derecha
 
-S $\xRightarrow{\text{1}}$ Sa $\xRightarrow{\text{1}}$ Saa $\xRightarrow{\text{1}}$ aa  
+S $\xRightarrow{\text{1}}$ Sa $\xRightarrow{\text{1}}$ Saa $\xRightarrow{\text{2}}$ aa  
 
 La cadena terminal se genera de derecha a izquierda
 
