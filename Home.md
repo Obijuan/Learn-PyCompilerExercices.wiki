@@ -641,4 +641,20 @@ Se trata del conjunto vacío, porque describe a los números unarios sobre a que
 
 Escribe una expresión regular que define el lenguaje sobre {a,b} que consiste en todas las cadenas que tiene exactamente una b
 
+Examinando ese patrón tenemos que las cadenas que cumplen esa propiedad son de esta forma:
+
+------b-------------, donde ahora los guiones representan una a. Por tanto tiene que haber as por delante (zero o más), y as también por detrás (cero o más)
+
+Por tanto la expresión regular pedida es a*ba*
+
+### Ejercicio 7
+
+Convertir [a]b+ en una expresión regular pura
+
+* [a] representa una a opcional. Se escribe así: (λ|a)
+* b+ representa una o más bs. Se escribe así: bb*
+
+Por tanto [a]b+ =(λ|a)bb*
+
+### Ejercicio 8 
 
