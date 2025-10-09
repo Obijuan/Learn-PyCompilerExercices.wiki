@@ -758,4 +758,25 @@ Aplicando n vecdes la regla 1 y luego la regla 2 obtenemos la cadena $a^n b^n$
 
 ### Ejemplo 2
 
+El lenguaje generado por a* se puede generar también mediante dos gramáticas:
 
+| Regla |  Gramática 1 | Gramática 2 |
+|-------|--------------|-------------|
+|  1    |  S → aS      |  S → Sa     |
+|  2    |  S → λ       |  S → λ      |
+
+Se diferencian en la regla 1. En un caso el carácter a está al comienzo y en el otro al final
+
+Vamos a generar la cadena aa mediante estas dos gramáticas:
+
+S $\xRightarrow{\text{1}}$ aS $\xRightarrow{\text{1}}$ aaS $\xRightarrow{\text{2}}$ aa  
+
+La cadena terminal se genera de izquierda a derecha
+
+S $\xRightarrow{\text{1}}$ Sa $\xRightarrow{\text{1}}$ Saa $\xRightarrow{\text{1}}$ aa  
+
+La cadena terminal se genera de derecha a izquierda
+
+### Ejemplo 3
+
+Vamos a obtener el lenguaje generado por a+ mediante gramáticas
