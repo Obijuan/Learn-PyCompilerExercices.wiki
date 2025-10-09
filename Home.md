@@ -492,6 +492,10 @@ Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, a
   * $b^*aa$ = {aa, baa, bbaa, bbbaa, ...}
   * $a^* b^*$ = {λ, a, b, aab, aaabb, bbbbb, aaaaaa,  aaaabbbbbbbbbb, ...}
 
+* **Aplicando el operador star**: 
+  * Se puede aplicar sólo a un carácter: $a^*$
+  * Aplicación a cadena de varios caracteres. En ese caso se usan paréntesis: $(ab)^*$ = {λ, ab, abab, ababab,...}
+  * Aplicación a un conjunto de cadenas (lenguaje): {a, b}* = Representa el conjunto que contiene las cadenas construidas usando cero o más as y cero o más bs. {a,b}* = {λ, a, b, aa, bb, ab, ba, aaa, aab, aba, abb, baa, bab, bba, bbb, ...}. Este conjunto contiene TODAS las cadenas posibles que se pueden definir con el alfabeto {a,b}. Por ello decimos que {a, b}* es **el lenguaje universal** sobre el alfabeto {a,b}
 
 
 
