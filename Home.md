@@ -496,6 +496,22 @@ Este es otro ejemplo muy interesante: L = { $ a^i b^i | i ≥ 0 $ } = {λ, ab, a
   * Se puede aplicar sólo a un carácter: $a^*$
   * Aplicación a cadena de varios caracteres. En ese caso se usan paréntesis: $(ab)^*$ = {λ, ab, abab, ababab,...}
   * Aplicación a un conjunto de cadenas (lenguaje): {a, b}* = Representa el conjunto que contiene las cadenas construidas usando cero o más as y cero o más bs. {a,b}* = {λ, a, b, aa, bb, ab, ba, aaa, aab, aba, abb, baa, bab, bba, bbb, ...}. Este conjunto contiene TODAS las cadenas posibles que se pueden definir con el alfabeto {a,b}. Por ello decimos que {a, b}* es **el lenguaje universal** sobre el alfabeto {a,b}
+    * Ej. {aa, ab, ba, bb}* = Conjunto de todas las cadenas de longitud par que se pueden definir con el alfabeto {a,b}
+
+* **Operador +**: Significa uno o más
+  * b+ = {b, bb, bbb, bbbb, ....}
+  * bb* = cadenas que comienzan por b y le siguen 0 ó más bs. Es decir: b+ = bb*
+
+* **Operador []**: Significa **opcional**. La cadena puede aparecer 0 ó 1 vez
+  * a[b] = Una a seguida opcionalmente de una b = {a, ab}
+
+* **Operador de union |**: A|B es la unión de los conjuntos A y B. Es el conjunto que contiene las cadenas de A o en B o en ambas
+  * A={a,ab}, B={ab, bb}, A|B = {a, ab, bb}
+* **Interseccion de conjuntos**: A∩B: Conjunto que contiene las cadenas que están en A y B. Es decir, las cadenas comunes a ambos conjuntos
+* **Complementario de A: ~A**: Ej. Todas las cadenas del universo {a,b}* que NO están en A. Si A={a, ab}, ~A = {λ, b, aa, ba, bb, ...}
+
+## Expresiones Regulares
+
 
 
 
