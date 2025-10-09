@@ -683,3 +683,32 @@ Podemos tener ambas expresiones mediante la unión:
 
 # Capítulo 3: Defining Languages with Context-free Grammars
 
+## Introducción
+
+Las gramáticas libres de contexto (CFG) son las que se usan para representar la sintaxis de los lenguajes de programación
+
+## Definición de las gramáticas libres de contexto
+
+Una gramática de libre contexto (CFG) es un conjunto de reglas de reemplazado, que se denominan **producciones**. Producen el lado derecho a partir del izquierdo. Ej:
+
+* A → aAb
+
+Esta regla de producción indica que A se puede sustituir por aAb
+
+Los simbolos que se pueden reemplazar se denominan **símbolos NO terminales**. Se utilizan letras mayúsculas para representarlos. Los símbolos que NO se pueden reemplazar se llaman **símbolos terminales** y se representan con letras minúsculas
+
+El lado izquierdo contiene un único símbolo no terminal (normalmente) y el lado derecho puede contener cualquier combinación de símbolos termiales y no terminales. El lado derecho puede ser también la **cadena nula**
+
+Ejemplo de producciones válidas:
+
+* A → bc
+* A → BCD
+* A → B
+* A → a
+* A → aBc
+* A → aABAb
+* A → λ
+
+El proceso del reemplazado comienza con un símbolo no terminal que se denomina **símbolo inicial** y lo representamos por S. Al escribir las reglas el símbolo terminal lo ponemos el primero
+
+
