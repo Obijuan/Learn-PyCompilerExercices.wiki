@@ -711,4 +711,12 @@ Ejemplo de producciones válidas:
 
 El proceso del reemplazado comienza con un símbolo no terminal que se denomina **símbolo inicial** y lo representamos por S. Al escribir las reglas el símbolo terminal lo ponemos el primero
 
+* Ejemplo de gramática:
+
+1. S → AB
+2. A → aA
+3. A → λ
+4. B → bb
+
+
 
