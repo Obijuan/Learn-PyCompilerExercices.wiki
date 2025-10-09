@@ -670,3 +670,14 @@ Escribir una expresión regular que permita definir comentarios multilinea de C:
 
 Expresión: /* (a|b)* */
 
+### Ejercicio 10
+
+Utilizar operaciones regulares extendidas para representar una constante en punto flotante. Algunos ejemplos: 1., .1, .12, 12., 1.2, 12.31
+
+Para representar números como 1., 12., 12.31... utilizamos: (0|1|2|3|4|5|6|7|8|9)+.(0|1|2|3|4|5|6|7|8|9)*
+Pero tambien podemos representar numeros como .1, .12, 12.31: (0|1|2|3|4|5|6|7|8|9)*.(0|1|2|3|4|5|6|7|8|9)+
+
+Podemos tener ambas expresiones mediante la unión: 
+
+(0|1|2|3|4|5|6|7|8|9)+.(0|1|2|3|4|5|6|7|8|9)* | (0|1|2|3|4|5|6|7|8|9)*.(0|1|2|3|4|5|6|7|8|9)+
+
