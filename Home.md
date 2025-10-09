@@ -720,5 +720,12 @@ El proceso del reemplazado comienza con un símbolo no terminal que se denomina 
 
 Partiendo de S y utilizando las reglas de producción 1, 2, 3 y 4 obtenemos la cadena abb
 
+S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{2}}$ aAB $\xRightarrow{\text{3}}$ aB $\xRightarrow{\text{4}}$ abb
 
+Decimos que abb **deriva** de S, o también que S **genera** abb
+
+En estos ejemplos se derivan las cadenas bb y aabb
+
+S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{3}}$ B $\xRightarrow{\text{4}}$ bb
+S $\xRightarrow{\text{1}}$ AB $\xRightarrow{\text{2}}$ aAB $\xRightarrow{\text{2}}$ aaAB $\xRightarrow{\text{3}}$ aaB $\xRightarrow{\text{4}}$ aabb
 
