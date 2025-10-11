@@ -813,7 +813,7 @@ Ejemplos de cadenas válidas de este lenguaje: a, (a), a+b, a*a, a*(b+c)
 
 Vamos a mostrar diferentes gramáticas que generan ese lenguaje
 
-### Gramática 1
+### Gramática 1 (Ambigua)
 
 Esta es nuestra primera gramática:
 
@@ -875,7 +875,7 @@ Estas estructuras en árbol reflejan **el significado**, y por eso NO queremos q
 
 Por eso, esta primera gramática de ejemplo NO NOS VALE, y NO la usaremos
 
-## Gramática 2
+## Gramática 2 (No ambigua)
 
 
 
