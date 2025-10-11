@@ -780,3 +780,28 @@ La cadena terminal se genera de derecha a izquierda
 ### Ejemplo 3
 
 Vamos a obtener el lenguaje generado por a+ mediante gramáticas
+
+Estas gramaticas son similares, pero una genera el símbolo terminal de izquierda a derecha y el otro de derecha a izquierda:
+
+| Regla     | Gramatica 1 | Gramatica 2 |
+|-----------|-------------|-------------|
+| 1         | S → aS      |  S → Sa     |
+| 2         | S → a       |  S → a      |
+| Descipcion| Izquierda-derecha | Derecha-izquierda |
+
+Ejemplos de generacion de la cadena aaa:
+
+S $\xRightarrow{\text{1}}$ aS $\xRightarrow{\text{1}}$ aaS $\xRightarrow{\text{2}}$ aaa
+S $\xRightarrow{\text{1}}$ Sa $\xRightarrow{\text{1}}$ Saa $\xRightarrow{\text{2}}$ aaa    
+
+Estas dos gramaticas también generan el mismo lenguaje que a+, por la izquierda y por la derecha. Pero ahora el símbolo no terminal A se usa para generar una lista de cero o más as. El símbolo inicial S siempre produce a y a continuación se produce A
+
+| Regla    | Gramatica 1  | Gramatica 2 |
+|----------|--------------|-------------|
+| 1        | S → aA       |  S → Aa     |
+| 2        | A → aA       |  S → aA     |
+| 3        | A → λ        |  A → λ      |
+| Descrip. | Izquierda    | Derecha     |
+
+
+
