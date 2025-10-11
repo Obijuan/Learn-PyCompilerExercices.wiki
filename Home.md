@@ -1037,15 +1037,18 @@ Utilizando el operador de unión nos queda una unica regla
 
 Esto lo podemos mejorar añadiendo semántica
 
+```
 1. <expr> → <unary-a> | <unary-b>
 2. <unary-a> → a*
 3. <unary-b> → b*
+```
 
 Usando la notación del libro la gramática queda así:
-
+```
 1. <S> → <A> | <B>
 2. <A> → 'a'<A> | λ
 3. <B> → 'b'<B> | λ 
+```
 
 ### Ejercicio 2
 
