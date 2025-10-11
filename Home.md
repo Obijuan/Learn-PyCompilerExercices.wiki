@@ -986,22 +986,28 @@ Además añadimos espacios para que sea más legible
 En las gramáticas de los lenguajes se utilizan muchos símbolos NO TERMINALES. Si utilizamos sólo una letra mayúscula quedaría todo muy críptico. Para documentarlo mejor los símbolos NO TERMINALES los vamos a definir mediante un identificador entre los símbolos < y >
 
 Ejemplo de uso de esta notación:
+
+```
 <A> → <XYZ>
+```
 
 El símbolo NO termina A se sustituyo por un único simbolo NO teminal <XYZ>
 
 Esto es otra regla de producción diferente:
 
+```
 <A> → <X><Y><Z>
+```
 
-En este caso <A> se sustituye por 3 símbolos NO terminales concatenados
+En este caso `<A>` se sustituye por 3 símbolos NO terminales concatenados
 
 Utilizando esta notación ya podemos definir la gramática FINAL:
 
+```
 1. <expr> → <term> ('+' <term>)*
 2. <term> → <factor> ('*' <factor>)*
 3. <factor> → 'a' | 'b' | 'c' | '(' <expr> ')'
-
+```
 ## Ejercicios
 
 ### Ejercicio 1
