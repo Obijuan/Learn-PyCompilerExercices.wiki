@@ -1026,3 +1026,22 @@ Por tanto, la gramática es:
 2. S → aS
 3. S → bS
 
+Si utilizamos reglas con el operador *, las reglas se pueden reescribir como:
+
+1. S → a*
+2. S → b*
+
+Utilizando el operador de unión nos queda una unica regla
+
+1. S → a* | b*
+
+Esto lo podemos mejorar añadiendo semántica
+
+1. <expr> → <unary-a> | <unary-b>
+2. <unary-a> → a*
+3. <unary-b> → b*
+
+### Ejercicio 2
+
+
+
