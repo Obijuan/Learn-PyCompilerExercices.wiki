@@ -1004,3 +1004,25 @@ Utilizando esta notación ya podemos definir la gramática FINAL:
 
 ## Ejercicios
 
+### Ejercicio 1
+
+Escribir una gramática que defina a* | b*
+
+Primero estudiamos el lenguaje generado por esa expresión regular. Está compuesta por la unión de dos lenguajes
+
+* a* = {λ, a, aa, aaa, aaaa...}  (Números unarios con marca a)  
+* b* = {λ, b, bb, bbb, bbbb...}  (Números unarios con marca b)  
+
+Este es el lenguaje generado:
+
+* a* | b* = {λ, a, b, aa, bb, aaa, bbb, aaaa, bbbb, ...}
+
+La gramática puede generar la cadena nula, por tanto la regla S → λ debe existir
+También tenemos que ser capaces de generar as (por ejemplo por la izquierda). Eso lo hacemos con la regla S → aS. Y también generar bs por la izquierda: S → bS
+
+Por tanto, la gramática es:
+
+1. S → λ
+2. S → aS
+3. S → bS
+
