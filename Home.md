@@ -803,5 +803,32 @@ Estas dos gramaticas también generan el mismo lenguaje que a+, por la izquierda
 | 3        | A → λ        |  A → λ      |
 | Descrip. | Izquierda    | Derecha     |
 
+## Gramáticas para expresiones aritméticas
 
+Para que sea sencillo nos limitaremos a los símbolos a, b y las operaciones + y * (¡ojo! SON OPERACIONES ARITMÉTICAS! NO las operaciones * (star) y + de los lenguajes regulares!!
+
+**Alfabeto**: Σ = {a, b, +, *, (, )}
+
+Ejemplos de cadenas válidas de este lenguaje: a, (a), a+b, a*a, a*(b+c)
+
+Vamos a mostrar diferentes gramáticas que generan ese lenguaje
+
+### Gramática 1
+
+Esta es nuestra primera gramática:
+
+1. S → S+S
+2. S → S*S
+3. S → (S)
+4. S → a
+5. S → b
+6. S → c
+
+Como el la izquierda se tiene el mismo símbolo no terminal S, lo podemos expresar de esta otra fórma simplificada:
+
+S → S+S | S*S | (S) | a | b | c
+
+Ejemplo de generación de la cadena a+b
+
+S $\xRightarrow{\text{1}}$ S+S $\xRightarrow{\text{4}}$ a+S $\xRightarrow{\text{5}}$ a+b  
 
