@@ -917,4 +917,90 @@ a   b
 
 ### Gramática 3 (No ambigua)
 
+Esta es otra gramática NO ambigua para calcular expresiones matemáticas:
+
+1. S → TL
+2. L → +TL
+3. L → λ
+4. T → FM
+5. M → *FM
+6. M → λ
+7. F → a | b | c | (S)
+
+Este es el árbol para a+b+c
+
+S -> TL -> FML -> aML ->aL -> a+TL -> a+FML ->a+bML -> a+bL -> a+b+TL -> a+b+FML -> a+b+cML -> a+b+cL -> a+b+c
+
+```
+     S
+    / \
+   T   L--------+
+ /  \  | \      |
+F    M +  T     L -------+
+|    |    | \   | \      |
+a    λ    F  M  +  T     L 
+          |  |     | \   | 
+          b  λ     F  M  λ
+                   |  |
+                   c  λ 
+```
+
+La regla 2 es la que genera la aparición de términos del tipo +T. Se generan cero o más términos +T
+Por tanto podemos prescindir de L con esta regla:
+
+S → T(+T)*
+
+donde * es el símbolo start. Es decir, que podemos construir cadenas que tienen cero + más sumandos (+T)
+
+Hacemos lo mismo para T. Lo podemos poner de esta forma para eliminar M:
+
+T → F(*F)*
+
+Es decir, que T está formado por F seguido de cero o más factores (*F). ¡OJO! El último * es la operación start! NO la multiplicación!!!
+
+### Gramática 4 (Simplificacion)
+
+Utilizando las simplificaciones anteriores, obtenemos esta gramática NO AMBIGUA para definir las expreiones matemáticas:
+
+1. S → T(+T)*
+2. T → F(*F)*
+3. F → a | b | c | (S)
+
+Hay un problema, el operador de multiplicación * se confunde con el operador star (*)
+También hay ambiguedad con los símbolos ( y ). En las reglas 1 y 2 se refieren a la aplicación de star, pero en la 3 son símbolos no terminales
+
+### Gramática 5 (cambio de notación)
+
+Para evitar los problemas anteriores, cambiamos la notación. Ahora cada símbolo terminal lo metemos entre comillas simples. Podríamos decir que el alfabeto es:  Σ = {'a', 'b', 'c', '+', '*', '(', ')'}
+
+Con esta nueva notación, la gramática queda así:
+
+1. S → T('+' T)*
+2. T → F('*' F)*
+3. F → 'a' | 'b' | 'c' | '(' S ')'
+
+Además añadimos espacios para que sea más legible
+
+### Gramática 6 (final)
+
+En las gramáticas de los lenguajes se utilizan muchos símbolos NO TERMINALES. Si utilizamos sólo una letra mayúscula quedaría todo muy críptico. Para documentarlo mejor los símbolos NO TERMINALES los vamos a definir mediante un identificador entre los símbolos < y >
+
+Ejemplo de uso de esta notación:
+<A> → <XYZ>
+
+El símbolo NO termina A se sustituyo por un único simbolo NO teminal <XYZ>
+
+Esto es otra regla de producción diferente:
+
+<A> → <X><Y><Z>
+
+En este caso <A> se sustituye por 3 símbolos NO terminales concatenados
+
+Utilizando esta notación ya podemos definir la gramática FINAL:
+
+1. <expr> → <term> ('+' <term>)*
+2. <term> → <factor> ('*' <factor>)*
+3. <factor> → 'a' | 'b' | 'c' | '(' <expr> ')'
+
+## Ejercicios
 
