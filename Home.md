@@ -1058,5 +1058,8 @@ Usando la notación del libro la gramática queda así:
 
 ### Ejercicio 2
 
+Escribir una gramática que defina a*b*
+
+
 
 
