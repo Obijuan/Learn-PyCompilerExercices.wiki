@@ -807,7 +807,7 @@ Estas dos gramaticas también generan el mismo lenguaje que a+, por la izquierda
 
 Para que sea sencillo nos limitaremos a los símbolos a, b y las operaciones + y * (¡ojo! SON OPERACIONES ARITMÉTICAS! NO las operaciones * (star) y + de los lenguajes regulares!!
 
-**Alfabeto**: Σ = {a, b, +, *, (, )}
+**Alfabeto**: Σ = {a, b, c, +, *, (, )}
 
 Ejemplos de cadenas válidas de este lenguaje: a, (a), a+b, a*a, a*(b+c)
 
@@ -875,7 +875,46 @@ Estas estructuras en árbol reflejan **el significado**, y por eso NO queremos q
 
 Por eso, esta primera gramática de ejemplo NO NOS VALE, y NO la usaremos
 
-## Gramática 2 (No ambigua)
+### Gramática 2 (No ambigua)
 
+Para evaluar las expresiones matemáticas correctamente necesitamos que la gramática NO sea ambigua. También necesitamos que su árbol muestre el orden correcto de evaluación
+
+1. S → S+T
+2. S → T
+3. T → T*F
+4. T → F
+5. F → a | b | c | (S)
+
+Construimos el árbol para a+b+c. Sólo hay uno porque es no ambigua
+
+```
+      S
+    / | \
+   S  +  T
+ / | \   |
+S  +  T  F
+|     |  |
+T     F  c
+|     |
+F     b
+|
+a
+```
+La suma se hace de izquierda a derecha
+Ahora construirmos otro para la expresión a+b*c
+
+```
+   S
+ / | \
+S  +   T
+|    / | \
+T   T  *  F
+|   |     |
+F   F     c
+|   |
+a   b
+```
+
+### Gramática 3 (No ambigua)
 
 
