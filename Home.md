@@ -832,3 +832,50 @@ Ejemplo de generación de la cadena a+b
 
 S $\xRightarrow{\text{1}}$ S+S $\xRightarrow{\text{4}}$ a+S $\xRightarrow{\text{5}}$ a+b  
 
+Otra forma de generar a+b es visualinando el árbol de análisis sintáctico:
+
+```
+   S
+ / | \
+S  +  S
+|     |
+a     b
+```
+
+Estos son los posibles árboles que se pueden obtener para representar la cadena a+b+c
+
+```
+      S
+    / | \
+   S  +  S
+ / | \   |
+S  +  S  c
+|     |
+a     b
+```
+
+En este primer árbol la operación a+b se realiza primero (porque está en un nivel más bajo)
+
+```
+   S
+ / | \
+S  +   S
+|    / | \
+a   S  +  S
+    |     |
+    b     c 
+```
+En este otro árbol primer se realiza la suma b+c
+
+Como hay 2 árboles que pueden representar la misma cadena, decimos que se trata de **UNA GRAMATICA AMBIGUA**
+
+Esta misma ambiguedad la tenemos al generar la cadena a+b*c. De los dos árboles, el primero sería incorrecto, porque + NO tiene la prioridad sobre *. Se tiene que realizar primero la operacion b*c y luego la suma
+
+Estas estructuras en árbol reflejan **el significado**, y por eso NO queremos que una misma cadena tenga varios significados. NO QUEREMOS GRAMATICAS AMBIGUAS
+
+Por eso, esta primera gramática de ejemplo NO NOS VALE, y NO la usaremos
+
+## Gramática 2
+
+
+
