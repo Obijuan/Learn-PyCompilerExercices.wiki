@@ -1184,6 +1184,10 @@ F F   c b
 a b
 ```
 
+### Ejercicio 8
+
+Escribir una gramática que define el conjunto de todos los palíndromos sobre el alfabeto {a,b}
+
 
 
 
