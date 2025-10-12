@@ -1248,7 +1248,7 @@ Escribe un programa en python al que se le introduzca una cadena y determina si 
 
 * **Fichero**: [Ej10.py](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/software-packages/CH03/Ej10.py)  
 
-```
+```python
 #!/usr/bin/env python3
 # ───────────────────────────────────────────────────────────────────
 # ── Capitulo 3. Ejercicio 10
