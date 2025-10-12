@@ -1375,8 +1375,8 @@ a *  F  M  F   M  λ
 Escribir gramáticas regulares para las expresiones `a*, aa*, a*b*, a*|b*, a*bcc*, (a|b)* y (b*ab*ab*ab*)*`
 Las gramaticas regulares son aquellas en las que el lado derecho de cada producción es o bien un símbolo terminal, o bien un símbolo terminal seguido de un no terminal o bien λ
 
-A -> a
-A -> bB
-A -> λ
+A -> a  
+A -> bB  
+A -> λ  
 
 🚧
