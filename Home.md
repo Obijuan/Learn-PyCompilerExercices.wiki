@@ -1148,3 +1148,42 @@ Esta es la gramática:
 
 ### Ejercicio 7
 
+Ampliar esta gramática para incluir la resta y la división:
+
+1. S → S+T
+2. S → T
+3. T → T*F
+4. T → F
+5. F → a | b | c | (S)
+
+Esta es la gramática:
+
+1. S → S+T
+2. S → S-T
+3. S → T
+4. T → T*F
+5. T → T/F
+6. T → F
+7. F → a | b | c | (S)
+
+Para comprobarlo vamos a hacer el árbol para esta expresión a+b*c-b/c
+
+S => S-T => S+T-T =>T+T-T => F+T-T => a+T-T => a+T*F-T => a+F*F-T => a+b*c-T => a+b*c-T/F => a+b*c-F/F => a+b*c-b/F => a+b*c-b/c
+
+```
+     S
+   / |  \
+  S  -    T
+ /|\     /|\
+S + T   T / F
+|  /|\  |   |
+T T * F F   c
+| |   | |
+F F   c b
+| |
+a b
+```
+
+
+
+
