@@ -1096,5 +1096,20 @@ Y esta es otra:
 3. <AB> → 'a' 'b'
 4. <C> → 'c'
 ```
+### Ejercicio 4
+
+Construir una gramática para generar el lenguaje sobre el alfabeto {a,b} formado por todas las cadenas que tienen exactamente una b
+
+Una cadena con una sola b tiene ninguna o varias as delante, y una o ninguna as detrás. Es decir, que lo podemos definir como a*ba*
+
+Esta sería la gramática:
+
+```
+1. <S> → <A>'b'<A>
+2. <A> → λ
+3. <A> → a<A> 
+```
+
+### Ejercicio 5
 
 
