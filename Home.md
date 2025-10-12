@@ -1135,4 +1135,16 @@ Ahora le añadimos la parte frontal `a*b`. Así queda la gramática:
 
 ### Ejercicio 6 
 
+Conjuto de todas las cadenas sobre {a,b} que tienen exactamente 2 bs
+
+La expresión regular es: `a*b*a*b*`
+
+Esta es la gramática:
+
+```
+1. <S> → <A>b<A>b<A>
+2. <A> → a<a> | λ
+```
+
+### Ejercicio 7
 
