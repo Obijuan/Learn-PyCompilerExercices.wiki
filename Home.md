@@ -1060,6 +1060,17 @@ Usando la notación del libro la gramática queda así:
 
 Escribir una gramática que defina `a*b*`
 
+El lenguaje generado está formado por la concatenación de cadenas con cero o más as, y cero o más bs. La gramática para describir estas son:
 
+<A> → 'a'<A> | λ
+<B> → 'b'<B> | λ 
+
+que las hemos calculado en el ejercicio anterior. La caddna inicial está formada por la concatenación de estas dos. Por tanto, la gramática es esta: 
+
+1. <S> → <A><B>
+2. <A> → 'a'<A> | λ
+3. <B> → 'b'<B> | λ 
+
+### Ejercicio 3
 
 
