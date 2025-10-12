@@ -1079,4 +1079,22 @@ que las hemos calculado en el ejercicio anterior. La caddna inicial está formad
 
 Escribe dos gramáticas para describir el lenguaje { $(ab)^i c^i$ | i>2 }
 
+El lenguaje es este: { (ab)³c³, (ab)⁴c⁴, (ab)⁵c⁵, ... }
+
+Una gramática es esta:
+
+```
+1. <S> → 'a' 'b' <R> 'c'
+2. <R> → 'a' 'b' 'a' 'b' 'c' 'c' | <S> 
+```
+
+Y esta es otra:
+
+```
+1. <S> → <AB><R><C>
+2. <R> → <AB><AB><C><C> | <S>
+3. <AB> → 'a' 'b'
+4. <C> → 'c'
+```
+
 
