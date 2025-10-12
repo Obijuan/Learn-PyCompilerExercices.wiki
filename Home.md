@@ -1188,6 +1188,21 @@ a b
 
 Escribir una gramática que define el conjunto de todos los palíndromos sobre el alfabeto {a,b}
 
+El lenguaje generado es: {λ, a, b, aa, bb, aaa, bab, aaaa, baab, abba, bbbb...}
+
+La gramática es:
+
+```
+1. <S> → a | b | λ
+2. <S> → a<S>a | b<S>b
+```
+
+También se puede escribir como una única regla:
+
+<S> →  a<S>a | b<S>b | a | b | λ
 
 
+### Ejercicio 9
+
+Escribe un programa en python al que se le introduzca una cadena y determina si está en el lenguaje dado en el problema 6: lenguaje sobre el alfabeto {a,b} que tiene exactamente 2 b's
 
