@@ -1199,8 +1199,9 @@ La gramática es:
 
 También se puede escribir como una única regla:
 
+```
 <S> →  a<S>a | b<S>b | a | b | λ
-
+```
 
 ### Ejercicio 9
 
