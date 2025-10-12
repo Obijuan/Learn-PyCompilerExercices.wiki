@@ -1277,3 +1277,106 @@ else:
     print("Pertenece al lenguaje. ¡Es palindromo!")
 ```
 
+### Ejercicio 11
+
+Mostrar que la siguiente gramática es ambigua
+
+```
+<S> → <S><S> | 'a'
+```
+
+El lenguaje generado es el siguiente: {a, aa, aaaa, aaaaaaaa, ...}
+
+Ejemplos de producciones:
+
+* S => SS => aS => aSS => aaS => aaa
+* S => SS => Sa => SSa => Saa => aaa
+
+Vemos que hay 2 árboles sintácticos para producir la cadena aaa:
+
+```
+     S
+   /  \
+  S    S
+  |   / \
+  a  a   S
+         |
+         a
+```
+y
+
+```
+     S
+    / \
+   S   S
+  / \  |
+ S   a a
+ |
+ a
+```
+Por eso la gramática es ambigua
+
+### Ejercicio 12
+
+Dibujar el árbol sintáctico para la expresión a*b+c para las siguientes gramáticas:
+
+#### Gramática 1 
+
+1. S → S+T
+2. S → T
+3. T → T*F
+4. T → F
+5. F → a | b | c | (S)
+
+S => S+T => T+T => T*F+T => F*F+T => a*F+T => a*b+T => a*b+F => a*b+c 
+
+```
+      S
+    / | \
+   S  +  T  
+   |     |
+   T     F
+ / | \   |
+T  *  F  c
+|     |
+F     b
+|
+a
+```
+
+#### Gramática 2 
+
+1. S → TL
+2. L → +TL
+3. L → λ
+4. T → FM
+5. M → *FM
+6. M → λ
+7. F → a | b | c | (S)
+
+a*b+c
+
+S => TL => FML => aML => a*FML => a*bML => a*bL => a*b+TL => a*b+T => a*b+FM => a*b+cM => a*b+c
+
+```
+    S------
+   /        \
+  T          L---
+ / \       / |   \
+F    M    +  T    L
+|  / | \    / \   |
+a *  F  M  F   M  λ
+     |  |  |   |
+     b  λ  c   λ
+```
+
+### Ejercicio 13
+
+Escribir gramáticas regulares para las expresiones `a*, aa*, a*b*, a*|b*, a*bcc*, (a|b)* y (b*ab*ab*ab*)*`
+Las gramaticas regulares son aquellas en las que el lado derecho de cada producción es o bien un símbolo terminal, o bien un símbolo terminal seguido de un no terminal o bien λ
+
+A -> a
+A -> bB
+A -> λ
+
+🚧
