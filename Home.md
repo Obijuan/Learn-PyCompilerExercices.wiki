@@ -1246,6 +1246,8 @@ else:
 
 Escribe un programa en python al que se le introduzca una cadena y determina si está en el lenguaje dado en el problema 8: lenguaje sobre el alfabeto {a,b} que contiene todos los palíndromos
 
+* **Fichero**: [Ej10.py](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/software-packages/CH03/Ej10.py)  
+
 ```
 #!/usr/bin/env python3
 # ───────────────────────────────────────────────────────────────────
