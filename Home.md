@@ -645,7 +645,7 @@ Examinando ese patrón tenemos que las cadenas que cumplen esa propiedad son de 
 
 ------b-------------, donde ahora los guiones representan una a. Por tanto tiene que haber as por delante (zero o más), y as también por detrás (cero o más)
 
-Por tanto la expresión regular pedida es a*ba*
+Por tanto la expresión regular pedida es `a*ba*`
 
 ### Ejercicio 7
 
