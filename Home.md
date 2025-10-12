@@ -1207,3 +1207,37 @@ También se puede escribir como una única regla:
 
 Escribe un programa en python al que se le introduzca una cadena y determina si está en el lenguaje dado en el problema 6: lenguaje sobre el alfabeto {a,b} que tiene exactamente 2 b's
 
+* **Fichero**: [Ej09.py](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/software-packages/CH03/Ej09.py)  
+
+```python
+#!/usr/bin/env python3
+# ───────────────────────────────────────────────────────────────────
+# ── Capitulo 3. Ejercicio 9
+# ── Determinar si la cadena introducida pertenece al lenguaje
+# ── definido sobre {a,b} que solo tiene 2 b's
+# ───────────────────────────────────────────────────────────────────
+
+ALFABETO = ['a', 'b']
+
+# -- Pedir cadena al usuario
+cad = str(input("Cadena: "))
+
+# -- Contador de caracteres b
+incb = 0
+
+# -- Recorrer la cadena
+for car in cad:
+    # -- Comprobar si es un caracter del alfabeto
+    if car not in ALFABETO:
+        print("No pertenece al lenguaje")
+        break
+
+    # -- Si el caracter es b, incrementar el contador
+    if car == 'b':
+        incb = incb + 1
+else:
+    if incb == 2:
+        print("Pertenece al lenguaje")
+    else:
+        print("NO pertenece al lenguaje")
+```
