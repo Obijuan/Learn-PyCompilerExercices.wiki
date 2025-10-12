@@ -615,11 +615,11 @@ Lo que está delante de b puede ser cualquier cadena y lo que está por detrás 
 
 El lenguaje universal se puede expresar mediante expresiones regulares como: (a|b)*  así que el conjunto se podría definir de esta manera:
 
-* ~(a*) = (a|b)*b(a|b)*
+* `~(a*) = (a|b)*b(a|b)*`
 
 Esta solución es correcta, sin embargo, puede ser que exista otra expresión más reducida que exprese lo mismo, como la solución que se propone en el libro:
 
-* ~(a*) = a*b(a|b)*
+* `~(a*) = a*b(a|b)*`
 
 Aquí la idea es la posición de la primera b en la cadena, empezando por la izquierda:
 
@@ -1111,5 +1111,28 @@ Esta sería la gramática:
 ```
 
 ### Ejercicio 5
+
+Conjuto de todas las cadenas sobre {a,b} que tienen al menos una b
+
+Por el ejercicio 4 del capítulo anterior sabemos que el conjuto de las cadenas que tienen al menos una vez viene dado por la expresión regular: `a*b(a|b)*`
+
+Vamos a hacer las dos por separado. Empezamos por `(a|b)*`. Se trata del lenguaje universal. Su gramática es como esta:
+
+```
+<S> → <L>
+<L> → <B><L> | λ
+<B> → a | b
+```
+
+Ahora le añadimos la parte frontal `a*b`. Así queda la gramática:
+
+```
+1. <S> → <A>b<L>
+2. <A> → a<A> | λ
+3. <L> → <B><L> | λ
+4. <B> → a | b
+```
+
+### Ejercicio 6 
 
 
