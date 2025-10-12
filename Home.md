@@ -1241,3 +1241,10 @@ else:
     else:
         print("NO pertenece al lenguaje")
 ```
+
+### Ejercicio 10
+
+Escribe un programa en python al que se le introduzca una cadena y determina si está en el lenguaje dado en el problema 8: lenguaje sobre el alfabeto {a,b} que contiene todos los palíndromos
+
+
+
