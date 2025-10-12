@@ -1077,4 +1077,6 @@ que las hemos calculado en el ejercicio anterior. La caddna inicial está formad
 
 ### Ejercicio 3
 
+Escribe dos gramáticas para describir el lenguaje { $(ab)^i c^i$ | i>2 }
+
 
