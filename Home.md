@@ -1453,6 +1453,7 @@ Este es complicado. Seguro que se puede minimizar, pero lo que yo obtengo es est
 12. G -> bG
 13. G -> S
 
+# Capítulo 4: Análisis sintáctico descendente recursivo 
 
 
 🚧
