@@ -1376,7 +1376,83 @@ Escribir gramáticas regulares para las expresiones `a*, aa*, a*b*, a*|b*, a*bcc
 Las gramaticas regulares son aquellas en las que el lado derecho de cada producción es o bien un símbolo terminal, o bien un símbolo terminal seguido de un no terminal o bien λ
 
 A -> a  
-A -> bB  
+A -> bB  (b puede ser λ, lo que da la regla a -> B)
 A -> λ  
+
+* Lenguaje `a*`
+
+1. S -> λ
+2. S -> aS
+
+* Lenguaje `aa*` (a+)
+
+1. S -> a
+2. S -> aS
+
+Otra posibilidad es esta:
+
+1. S -> aA
+2. A -> aA
+3. A -> λ
+
+* Lenguaje `a*b*`
+
+1. S -> A
+2. A -> λ
+3. A -> aA
+4. A -> bB
+5. B -> λ
+6. B -> bB
+
+Otra forma:
+
+1. S -> A
+2. S -> aS
+3. A -> λ
+4. A -> bA
+
+
+* Lenguaje (`a*|b*`)
+
+1. S -> A
+2. S -> B
+3. A -> aA
+4. A -> λ
+5. B -> λ
+6. B -> bB
+
+* Lenguaje `a*bcc*`
+
+1. S -> A
+2. S -> aA
+3. A -> bB
+4. B -> cC
+5. C -> cC
+6. C -> λ
+
+* Lenguaje `(a|b)*`
+1. S -> λ
+2. S -> aS
+3. S -> bS
+
+* Lenguaje `(b*ab*ab*ab*)*`
+
+Este es complicado. Seguro que se puede minimizar, pero lo que yo obtengo es esto:
+
+1. S -> λ
+2. S -> A
+3. A -> B
+4. A -> bA
+5. B -> aC
+6. C -> D
+7. C -> bD
+8. D -> aE
+9. E -> F
+10. E -> bE
+11. F -> aG
+12. G -> bG
+13. G -> S
+
+
 
 🚧
