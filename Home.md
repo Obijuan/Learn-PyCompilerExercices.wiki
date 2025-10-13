@@ -1560,4 +1560,8 @@ obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.p
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ 
 ```
 
+Este es el mismo programa, pero rehecho por mí, utilizando el desarrollo del LOG
+
+
+
 🚧
