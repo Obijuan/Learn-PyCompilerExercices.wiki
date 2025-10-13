@@ -1455,5 +1455,109 @@ Este es complicado. Seguro que se puede minimizar, pero lo que yo obtengo es est
 
 # Capítulo 4: Análisis sintáctico descendente recursivo 
 
+En este capítulo se construye un parser descendente-recursivo. La gramática a implementar es esta:
+
+1. <S> -> <A><C>
+2. <A> -> 'a' 'b'
+3. <C> -> 'c' <C>
+4. <C> -> 'd'
+
+Este es el programa del libro:
+
+* **Fichero**:  ![](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/software-packages/CH04/sp.py)  
+
+```python
+#!/usr/bin/env python3
+# sp.py parser
+# Grammar:
+#    <S> -> <A><C>
+#    <A> -> 'a''b'
+#    <C> -> 'c'<C>
+#    <C> -> 'd'
+import sys   # needed to access command line arg
+
+# global variables
+tokenindex = -1
+token = ''
+
+
+def main():
+    try:
+        parser()         # call the parser
+    except RuntimeError as emsg:
+        print(emsg)
+
+
+def advance():
+    global tokenindex, token
+    tokenindex += 1     # move tokenindex to next token
+    # check for null string or end of string
+    if len(sys.argv) < 2 or tokenindex >= len(sys.argv[1]):
+        token = ''      # signal the end by returning null string
+    else:
+        token = sys.argv[1][tokenindex]
+
+
+def consume(expected):
+    if expected == token:
+        advance()
+    else:
+        raise RuntimeError('Expecting ' + expected)
+
+
+def parser():
+    advance()   # prime token with first character
+    S()         # call function for start symbol
+    # test if end of input string
+    if token != '':
+        print('Garbage following <S>-string')
+
+
+def S():
+    A()
+    C()
+
+
+def A():
+    consume('a')
+    consume('b')
+
+
+def C():
+    if token == 'c':
+        # perform actions corresponding to production 3
+        advance()
+        C()
+    elif token == 'd':
+        # perform action corresponding to production 4
+        advance()
+    else:
+        raise RuntimeError('Expecting c or d')
+
+
+main()
+```
+
+Lo probamos:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py 
+Expecting a
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py hola
+Expecting a
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py a
+Expecting b
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py ab
+Expecting c or d
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py abc
+Expecting c or d
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py abcc
+Expecting c or d
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py abccd
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py abccdddd
+Garbage following <S>-string
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py abcccccd
+obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ 
+```
 
 🚧
