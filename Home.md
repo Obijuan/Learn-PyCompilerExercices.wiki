@@ -1455,6 +1455,8 @@ Este es complicado. Seguro que se puede minimizar, pero lo que yo obtengo es est
 
 # Capítulo 4: Análisis sintáctico descendente recursivo 
 
+## Introducción
+
 En este capítulo se construye un parser descendente-recursivo. La gramática a implementar es esta:
 
 ```
@@ -1463,6 +1465,8 @@ En este capítulo se construye un parser descendente-recursivo. La gramática a 
 3. <C> -> 'c' <C>
 4. <C> -> 'd'
 ```
+
+## Analizador 1
 
 Este es el programa del libro:
 
@@ -1561,6 +1565,8 @@ Garbage following <S>-string
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ ./sp.py abcccccd
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices/software-packages/CH04$ 
 ```
+
+## Analizador 2
 
 Este es el mismo programa, pero rehecho por mí, utilizando el desarrollo del LOG
 
@@ -1784,6 +1790,305 @@ Token: h
 
 
 obijuan@JANEL:~/Develop/Learn-PyCompilerExercices$ 
+```
+
+## Descripción de los analizadores descendentes
+
+Vamos a utilizar como ejemplo la cadena "abcd". El analizador efectivamente construye el árbol de parseado, aunque en este ejemplo no se crea directamente la estructura
+
+Primero se llama a la función S() para analizar las cadenas <S>. Esta función a su vez llama a la función A() para analizar las cadenas <A>
+
+```
+   <S>
+  /
+<A>
+```
+
+La función A() consume los caracteres `a` y `b`
+
+```
+     <S>
+     /
+   <A>
+  /  \
+'a'  'b'
+```
+
+Cuando termina retorna a S(), y esta llama a C() para parsear las cadenas-<C>
+
+```
+      <S>
+     /  \
+   <A>  <C>
+  /  \
+'a'  'b'
+```
+
+La función C() elige la implementación de una regla de producción u otra en función del token recibido. Como se ha recibido una 'c' se consume y se vuelve a llamar a C(), recursivamente
+
+```
+      <S>
+     /  \
+   <A>   <C>
+  /  \   |  \
+'a'  'b' 'c' <C>
+```
+
+C() ahora elige otra regla de producción porque ha recibido `d`:
+
+```
+      <S>
+     /  \
+   <A>   <C>
+  /  \   |  \
+'a'  'b' 'c' <C>
+              |
+             'd'
+```
+
+C() termina la recursión vuelve hacia atrás, hasta llega de nuevo a S() y terminar. Se ha recorrido el árbol completamente. Como no se han obtenido excepciones, el análisis se ha completado y por tanto la cadena recibida pertenece al lenguaje: es una cadena válida según esa gramática
+
+Observando el arbol vemos el flujo de la ejecución. Si ahora en cada nodo creásemos la estructura correspondiente, una vez finalizado el análisis tendríamos la estructura de datos con este árbol, y lo podríamos recorrer para su ejecución (AST)
+
+## Cuando NO usar recursión
+
+La regla de producción de las cadenas <C> es recursiva:
+
+```
+<C> -> 'c' <C>
+<C> -> 'd'
+```
+La primer regla lo que genera es una lista de 0 ó más 'c's. Hacerlo recursivamente NO ES OPTIMO. Es mucho mejor hacerlo con un bucle. Por ello estas reglas se pueden sustituir por:
+
+```
+<C> -> 'c'* 'd'
+```
+Y esta regla se implementa mediante un bucle:
+
+```python
+def C():
+    while token == 'c':
+        advance()
+    consume(d)
+```
+
+Así es como queda el nuevo programa:
+
+* **Fichero**: [sp2-obi.py](https://github.com/Obijuan/Learn-PyCompilerExercices/blob/main/software-packages/CH04/sp2-obi.py)  
+
+```python
+#!/usr/bin/env python3
+# ──────────────────────────────────────────
+# ── Analisis sintáctico de un lenguaje
+# ── Gramatica:
+# ──  <S> → <A><C>
+# ──  <A> → ab
+# ──  <C> → c* d
+# Lenguaje a detectar: L = {abd, abcd, abccd, abcccd, ...}
+# ──────────────────────────────────────────
+
+# -- Acceso a las funciones del modulo de apoyo
+from log import Input
+
+# -- Objeto global: Entrada. Inicialmente está
+# -- asociado a la cadena nula
+input = Input()
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion para parseo del simbolo no terminal inicial
+# -- de la gramatica
+# -- <S> → <A><C>
+# ────────────────────────────────────────────────────────
+def S():
+
+    # -- Procesar las <A>-strings
+    A()
+
+    # -- Procesar las <C>-strings
+    C()
+
+
+# ──────────────────────────────
+# -- Parseo de las cadenas <A>
+# -- <A> → ab
+# ──────────────────────────────
+def A():
+    input.consume('a')
+    input.consume('b')
+
+
+# ──────────────────────────────
+# -- Parseo de las cadenas <C>
+# -- <C> → c* d
+# ──────────────────────────────
+def C():
+
+    # -- Implementar operacion *
+    while input.token == 'c':
+        input.consume('c')
+
+    input.consume('d')
+
+
+# ────────────────────────────────────────────────────────
+# -- Comenzar el parseado
+# -- Se procede a parsear el simbolo inicial S de la gramática
+# -- No se gestionan aqui los errores
+# -- En caso de error genera la EXCEPCION RUNTIMEERROR
+# ────────────────────────────────────────────────────────
+def parse_start():
+    # -- Que comience la fiesta!
+
+    # -- Leer token actual
+    input.advance()
+
+    # -- Analisis del simbolo inicial de la gramatica!
+    S()
+
+    # -- Parseado termina bien, con exito
+    # -- PERO hay que asegurarse que tras S no quedan
+    # -- simbolos. Si hay simbolos, tecnicamente
+    # -- es un error de parseo, ya que S engloba TODO
+    # -- No puede haber nada tras S, por definicion
+    if input.token != '':
+        error = "⭕ ERROR: Token esperado: <empty>\n"\
+                "☑️  Completado, PERO hay caracteres basura\n"\
+               f"🗑️  Basura: {input._buffer[input.index:]}"
+        raise RuntimeError(error)
+
+
+# ────────────────────────────────────────────────────────
+# -- Funcion basica de parseo
+# -- Se inicia el parseo
+# -- Se imprimen mensajes de comienzo y fin
+# -- Se gestionan los errores
+# --
+# -- ENTRADA:
+# --   input_str: Cadena a parsear
+# ────────────────────────────────────────────────────────
+def parse(input_str: str):
+
+    # -- Inicializar la entrada con un nueva cadena
+    input.reset(input_str, debug=True)
+
+    # -- Quedarse solo con los 10 primeros simbolos de la
+    # -- cadena a parsea, para mostrarlos al comienzo
+    # -- del analisis
+    cad = input_str[0:10]
+
+    # --- UI: Mensaje de inicio
+    print(f"\n🟡 ANALISIS: {cad}")
+
+    # -- Que comience el parseo!
+    try:
+        # -- Parseo
+        parse_start()
+
+        # -- Mensaje final de exito
+        print("✅ Exito! 🎉🎉🎉")
+
+    # -- Ha ocurrido algun error durante el parseo
+    except RuntimeError as emsg:
+
+        # -- Mensaje final de error
+        print(emsg)
+        print("💔 Fail!")
+
+    print()
+
+
+# ──────────────
+# ── MAIN
+# ──────────────
+parse("")
+parse("a")
+parse("ab")
+parse("abc")
+parse("abcc")
+parse("abcd")
+parse("abcccd")
+parse("abcccdhola")
+parse("abd")
+parse("abe")
+
+print()
+```
+
+En el caso del operador + (uno o más), la forma de implementarlo es modificando la regla de producción para tener *:
+
+```
+<A> -> ('a')+
+```
+Se modifica a:
+
+```
+<A> -> 'a' ('a')*
+```
+
+## Cuando SI usar recursión
+
+Sin embargo, cuando se tienen reglas con estructuras intermedias sí que se usa recursión. Ejemplo:
+
+```
+<X> -> 'a' <X> 'b' 'c'
+<X> -> 'd'
+```
+
+La función X() se implementa así:
+
+```python
+def X():
+    if token == 'a':
+        consume('a')
+        X()
+        consume('b')
+        consume('c')
+    elif token == 'd':
+        consume('d')
+    else:
+        raise RuntimeError("Esperado 'a' o 'd'")  
+```
+
+## Usandok gramáticas con los operadores *,+,| y []
+
+En las gramáticas se utilizan típicamente los operadores *,+,\ y []. Por ejemplo:
+
+```
+<A> -> 'a'* 'b'
+<B> -> 'a'+
+<C> -> 'a'('b'|'c')
+<D> -> 'a'['b']
+```
+
+* La operación * se mapea en un while
+* La operación "or" y las llaves cuadradas se mapean a un if
+
+
+```python
+def A():
+  while token == 'a':
+    consume('a')
+  consume('b')
+
+def B():
+  consume('a')
+  while token == 'a':
+    consume('a')
+
+def C():
+  consume('a')
+  if token == 'b':
+    consume('b')
+  elif token == 'c':
+    consume('c')
+  else:
+    raise RuntimeError("Esperado: 'b' o 'c'")
+
+def D():
+  consume('a')
+  if token == 'b':
+    consume('b')
 ```
 
 
