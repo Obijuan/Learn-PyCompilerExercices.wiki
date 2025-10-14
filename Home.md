@@ -2095,6 +2095,11 @@ def D():
 
 ### Problema 1
 
+Escribir un analizador para la siguiente gramática:
 
+```
+<S> -> 'a' <S> 'b'
+<S> -> 'c'
+```
 
 🚧
